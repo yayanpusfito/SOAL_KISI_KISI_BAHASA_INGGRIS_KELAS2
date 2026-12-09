@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Kuis ASAS B. Inggris Kelas 2 — Kerajaan Nanas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            pineapple: {
+              bright: '#FFD400',
+              gold: '#F59E0B',
+              amber: '#D97706',
+              cream: '#FFFDF5',
+              warm: '#FEF3C7',
+            },
+            royal: {
+              purple: '#6D28D9',
+              purpleDark: '#4C1D95',
+              emerald: '#15803D',
+              emeraldDark: '#14532D',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-cream: #FFFDF5;
+      --gold-main: #FFD400;
+      --gold-deep: #F59E0B;
+      --purple-royal: #6D28D9;
+      --emerald-leaf: #15803D;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FFFDF5;
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(255, 212, 0, 0.22) 0%, transparent 36%),
+        radial-gradient(circle at 90% 14%, rgba(21, 128, 61, 0.12) 0%, transparent 34%),
+        radial-gradient(circle at 82% 88%, rgba(109, 40, 217, 0.11) 0%, transparent 38%);
+      min-height: 100vh;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes pulseCoin {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .animate-pop-in {
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-coin {
+      animation: pulseCoin 0.45s ease-in-out;
+    }
+
+    .royal-card {
+      background: #FFFDF5;
+      border: 2px solid #FDE68A;
+      box-shadow: 0 10px 28px -8px rgba(109, 40, 217, 0.12), 0 4px 12px -4px rgba(245, 158, 11, 0.16);
+    }
+
+    .btn-3d-gold {
+      background: linear-gradient(180deg, #FFE033 0%, #F59E0B 100%);
+      border-bottom: 4px solid #B45309;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-3d-gold:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+    .btn-3d-gold:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .btn-3d-purple {
+      background: linear-gradient(180deg, #7C3AED 0%, #5B21B6 100%);
+      border-bottom: 4px solid #3B0764;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-3d-purple:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+    .btn-3d-purple:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .btn-3d-emerald {
+      background: linear-gradient(180deg, #16A34A 0%, #15803D 100%);
+      border-bottom: 4px solid #14532D;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-3d-emerald:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+    .btn-3d-emerald:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #FEF3C7;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #F59E0B;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="selection:bg-amber-300 selection:text-purple-950">
+
+  <!-- Decorative Background SVG Elements -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <svg class="animate-float-slow absolute -top-4 -left-4 w-28 h-28 sm:w-36 sm:h-36 opacity-25" viewBox="0 0 120 120" fill="none">
+      <path d="M60 10L46 34L60 28L74 34L60 10Z" fill="#15803D"/>
+      <path d="M40 16L36 38L50 32L40 16Z" fill="#16A34A"/>
+      <path d="M80 16L70 32L84 38L80 16Z" fill="#16A34A"/>
+      <ellipse cx="60" cy="70" rx="28" ry="36" fill="#FFD400" stroke="#D97706" stroke-width="3"/>
+      <path d="M38 54L82 86M82 54L38 86M44 42L76 98M76 42L44 98" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+      <path d="M44 26L60 33L76 26L68 18L60 22L52 18L44 26Z" fill="#6D28D9"/>
+    </svg>
+
+    <svg class="animate-float-slow absolute -bottom-6 -right-4 w-32 h-32 sm:w-44 sm:h-44 opacity-20" style="animation-delay: 1.5s;" viewBox="0 0 140 140" fill="none">
+      <path d="M22 95L32 45L56 72L70 34L84 72L108 45L118 95H22Z" fill="#FFD400" stroke="#B45309" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="22" y="95" width="96" height="14" rx="5" fill="#6D28D9"/>
+      <circle cx="70" cy="78" r="7" fill="#15803D"/>
+      <circle cx="46" cy="82" r="5" fill="#DC2626"/>
+      <circle cx="94" cy="82" r="5" fill="#2563EB"/>
+    </svg>
+  </div>
+
+  <!-- Main App Container -->
+  <div id="app" class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-7">
+    <!-- Top Header / Royal HUD -->
+    <header class="royal-card rounded-3xl p-3.5 sm:p-5 mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-300 via-yellow-400 to-amber-500 border-2 border-amber-700/30 flex items-center justify-center shadow-md shrink-0">
+          <svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 64 64" fill="none">
+            <path d="M32 4L24 18L32 15L40 18L32 4Z" fill="#15803D"/>
+            <path d="M21 8L19 20L27 17L21 8Z" fill="#16A34A"/>
+            <path d="M43 8L37 17L45 20L43 8Z" fill="#16A34A"/>
+            <ellipse cx="32" cy="39" rx="16" ry="20" fill="#FFFDF5" stroke="#B45309" stroke-width="2.5"/>
+            <ellipse cx="32" cy="39" rx="14" ry="18" fill="#FFD400"/>
+            <path d="M21 31L43 47M43 31L21 47" stroke="#D97706" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="27" cy="37" r="2" fill="#4C1D95"/>
+            <circle cx="37" cy="37" r="2" fill="#4C1D95"/>
+            <path d="M28 42Q32 45 36 42" stroke="#4C1D95" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-xs font-bold mb-0.5">
+            <span>👑 KERAJAAN NANAS</span>
+            <span class="hidden sm:inline">• ASAS B. INGGRIS KELAS 2 SD</span>
+          </div>
+          <h1 class="font-display text-lg sm:text-2xl font-bold text-slate-900 leading-tight">
+            Kuis ASAS B. Inggris Kelas 2 — Kerajaan Nanas
+          </h1>
+        </div>
+      </div>
+
+      <!-- Right HUD Stats & Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <div id="hud-coins" class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-400 px-3 py-1.5 rounded-2xl font-bold text-amber-950 text-sm sm:text-base shadow-sm">
+          <span>🍍</span>
+          <span id="coin-count">0</span>
+          <span class="text-xs font-semibold text-amber-800 hidden sm:inline">Koin</span>
+        </div>
+
+        <button
+          id="btn-sound"
+          type="button"
+          onclick="toggleSound()"
+          title="Suara Efek Kerajaan"
+          class="p-2.5 rounded-2xl bg-purple-100 hover:bg-purple-200 border-2 border-purple-300 text-purple-900 font-bold text-sm transition cursor-pointer"
+          aria-label="Toggle suara"
+        >
+          <span id="sound-icon">🔊</span>
+        </button>
+
+        <button
+          id="btn-home-top"
+          type="button"
+          onclick="showLobby()"
+          class="px-3 py-2 rounded-2xl bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-400 text-emerald-950 font-bold text-xs sm:text-sm transition cursor-pointer"
+        >
+          🏰 Beranda
+        </button>
+      </div>
+    </header>
+
+    <!-- Toast / Message Box -->
+    <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 max-w-sm rounded-2xl bg-purple-950 text-amber-100 border-2 border-amber-400 px-4 py-3 shadow-2xl text-sm font-semibold animate-pop-in">
+      <div class="flex items-center gap-2.5">
+        <span id="toast-icon" class="text-lg">🍍</span>
+        <p id="toast-text">Pesan Kerajaan Nanas</p>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 1: LOBBY / START SCREEN ==================== -->
+    <section id="view-lobby" class="space-y-5 animate-pop-in">
+      <div class="royal-card rounded-3xl p-5 sm:p-7 relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-3">
+            <div class="inline-flex items-center gap-2 bg-amber-300/80 text-amber-950 px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold">
+              <span>📜 GRADE 2 ENGLISH QUIZ • SIMPLE ENGLISH + CUTE PICTURES</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 leading-snug">
+              60 Soal ASAS Bahasa Inggris Kelas 2 di Kerajaan Nanas!
+            </h2>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+              Soal sudah disesuaikan untuk <strong>anak SD Kelas 2</strong>: pengantar kalimat <strong>Bahasa Inggris singkat &amp; mudah dipahami</strong>, dilengkapi <strong>gambar ilustrasi warna-warni</strong> di setiap soal, serta variasi pilihan yang melatih ketelitian!
+            </p>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="px-3 py-1 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold">
+                🎨 Gambar Ilustrasi Jelas &amp; Lucu
+              </span>
+              <span class="px-3 py-1 rounded-xl bg-purple-100 text-purple-900 border border-purple-300 text-xs font-bold">
+                🇬🇧 Kalimat Inggris Simpel Kelas 2 SD
+              </span>
+              <span class="px-3 py-1 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold">
+                🧠 Melatih Ketelitian (Level Tantangan)
+              </span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 bg-gradient-to-b from-purple-900 to-purple-950 text-amber-50 rounded-3xl p-5 border-2 border-amber-400 text-center shadow-lg">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-amber-400/20 border-2 border-amber-300 mb-2">
+              <span class="text-5xl">👑</span>
+            </div>
+            <div class="font-display text-xl font-bold text-amber-300">Raja Nanas Emas</div>
+            <p class="text-xs text-purple-200 mt-1">
+              Kumpulkan <strong>Koin Nanas</strong> &amp; raih gelar tertinggi: <strong>Penjaga Agung Kerajaan Nanas</strong>!
+            </p>
+            <div id="best-score-badge" class="mt-3 inline-block px-3 py-1 rounded-full bg-amber-400 text-purple-950 font-extrabold text-xs">
+              Rekor Terbaik: 0 / 60
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode & Filter Configuration Card -->
+      <div class="royal-card rounded-3xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-200 pb-3">
+          <h3 class="font-display text-xl font-bold text-slate-900 flex items-center gap-2">
+            <span>⚔️</span> Pengaturan Misi Kuis ASAS
+          </h3>
+          <span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full self-start sm:self-auto">
+            6 Topik Kisi-Kisi × 10 Soal = 60 Soal Lengkap
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-amber-50/90 border-2 border-amber-200 rounded-2xl p-4">
+            <label class="block text-sm font-extrabold text-slate-800 mb-2">
+              🔀 Urutan Nomor Soal
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                id="mode-order-seq"
+                onclick="setQuestionOrderMode('sequential')"
+                class="px-3 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition cursor-pointer bg-purple-700 text-white border-purple-900 shadow-sm"
+              >
+                📋 Urut Kisi-Kisi (1–60)
+              </button>
+              <button
+                type="button"
+                id="mode-order-shuffle"
+                onclick="setQuestionOrderMode('shuffled')"
+                class="px-3 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-slate-700 border-amber-300 hover:bg-amber-100"
+              >
+                🎲 Acak Urutan Soal
+              </button>
+            </div>
+            <p class="text-xs text-slate-600 mt-2">
+              *Pilihan ganda <strong>A, B, C, dan D</strong> diacak merata sehingga posisi jawaban benar selalu berubah-ubah!
+            </p>
+          </div>
+
+          <div class="bg-amber-50/90 border-2 border-amber-200 rounded-2xl p-4">
+            <label for="topic-filter-select" class="block text-sm font-extrabold text-slate-800 mb-2">
+              📚 Pilih Materi Kisi-Kisi ASAS Kelas 2
+            </label>
+            <select
+              id="topic-filter-select"
+              onchange="handleTopicSelect(this.value)"
+              class="w-full rounded-xl border-2 border-amber-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:border-purple-600 cursor-pointer"
+            >
+              <option value="ALL">🌟 Semua Materi Kisi-Kisi (60 Soal — 6 Topik)</option>
+              <option value="T1">1. Toys Vocabulary / Kosakata Mainan (10 Soal)</option>
+              <option value="T2">2. Numbers Vocabulary 11–20 (10 Soal)</option>
+              <option value="T3">3. Things in the Bedroom / Benda di Kamar (10 Soal)</option>
+              <option value="T4">4. Completing Sentences with "is" or "are" (10 Soal)</option>
+              <option value="T5">5. Missing Letters in Numbers Words (10 Soal)</option>
+              <option value="T6">6. Translating English to Indonesian (10 Soal)</option>
+            </select>
+            <p id="selected-topic-count" class="text-xs font-bold text-purple-800 mt-2">
+              Siap dimainkan: 60 soal terpilih.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+          <button
+            type="button"
+            onclick="startQuizSession()"
+            class="btn-3d-gold text-slate-950 font-display font-bold text-lg sm:text-xl px-7 py-3.5 rounded-2xl shadow-md flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>🚀</span> Mulai Petualangan Kuis!
+          </button>
+
+          <button
+            type="button"
+            onclick="openAnswerKeyModal()"
+            class="px-5 py-3.5 rounded-2xl bg-purple-100 hover:bg-purple-200 border-2 border-purple-300 text-purple-950 font-extrabold text-sm flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <span>📖</span> Lihat Kunci &amp; Pembahasan 60 Soal
+          </button>
+        </div>
+      </div>
+
+      <!-- Kisi-Kisi Checklist Grid -->
+      <div class="royal-card rounded-3xl p-5 sm:p-6">
+        <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span>🗂️</span> Peta Kisi-Kisi ASAS B. Inggris Kelas 2
+        </h3>
+        <div id="kisi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ ARENA ==================== -->
+    <section id="view-quiz" class="hidden space-y-4 animate-pop-in">
+      <div class="royal-card rounded-3xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="q-counter-badge" class="px-3 py-1 rounded-xl bg-purple-900 text-amber-300 font-display font-bold text-sm sm:text-base">
+              Soal 1 / 60
+            </span>
+            <span id="q-subtopic-badge" class="px-3 py-1 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-xs sm:text-sm">
+              Topik 1 • Toys Vocabulary
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-extrabold">
+            <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-xl">
+              ✅ Benar: <span id="stat-correct">0</span>
+            </span>
+            <span class="text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-xl">
+              ❌ Salah: <span id="stat-wrong">0</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="w-full h-3.5 bg-amber-100 rounded-full overflow-hidden border border-amber-300">
+          <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-emerald-500 via-amber-400 to-purple-600 transition-all duration-300 rounded-full" style="width: 1.6%;"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button
+            type="button"
+            onclick="toggleNavigator()"
+            class="text-xs font-extrabold text-purple-800 hover:text-purple-950 bg-purple-100 hover:bg-purple-200 px-3 py-1.5 rounded-xl transition cursor-pointer"
+          >
+            🧭 Lompat Nomor Soal (<span id="answered-count-label">0</span> terjawab)
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="reshuffleCurrentOptions()"
+              title="Acak ulang posisi pilihan A, B, C, D pada soal ini"
+              class="text-xs font-extrabold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 px-3 py-1.5 rounded-xl transition cursor-pointer"
+            >
+              🔀 Acak Ulang A–D
+            </button>
+            <button
+              type="button"
+              onclick="finishQuizEarly()"
+              class="text-xs font-extrabold text-slate-700 hover:text-slate-950 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl transition cursor-pointer"
+            >
+              🏁 Selesai &amp; Lihat Hasil
+            </button>
+          </div>
+        </div>
+
+        <div id="question-navigator" class="hidden pt-2 border-t border-amber-200">
+          <div id="navigator-buttons" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 gap-1.5 max-h-36 overflow-y-auto custom-scroll p-1"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="royal-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="flex items-start gap-3">
+          <div id="q-number-circle" class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-amber-400 border-2 border-amber-700/30 flex items-center justify-center font-display font-bold text-lg sm:text-xl text-slate-950 shrink-0">
+            1
+          </div>
+          <div class="space-y-1">
+            <div class="text-xs font-bold uppercase tracking-wider text-purple-700">
+              GRADE 2 ENGLISH • LOOK &amp; ANSWER
+            </div>
+            <h2 id="question-text" class="font-display text-lg sm:text-2xl font-bold text-slate-900 leading-snug">
+              Loading question...
+            </h2>
+          </div>
+        </div>
+
+        <!-- Large Clear Picture Box -->
+        <div id="question-visual-box" class="rounded-3xl border-2 border-amber-300 bg-gradient-to-b from-sky-50 via-white to-amber-50/70 p-4 sm:p-5 flex flex-col items-center justify-center gap-2.5 shadow-inner">
+          <div id="question-svg-holder" class="w-full max-w-[340px] h-[195px] sm:h-[215px] flex items-center justify-center"></div>
+          <span id="question-visual-caption" class="inline-block text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full bg-amber-200/80 text-amber-950">
+            Look at the picture!
+          </span>
+        </div>
+
+        <!-- 4 Multiple Choice Options (Shuffled A, B, C, D) -->
+        <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- Feedback & Kerajaan Nanas Explanation Box -->
+        <div id="feedback-box" class="hidden rounded-2xl p-4 sm:p-5 border-2 animate-pop-in">
+          <div class="flex items-start gap-3">
+            <span id="feedback-emoji" class="text-2xl sm:text-3xl shrink-0">🍍</span>
+            <div class="space-y-1">
+              <div id="feedback-title" class="font-display font-bold text-base sm:text-lg">
+                Great job!
+              </div>
+              <p id="feedback-explanation" class="text-xs sm:text-sm leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation Buttons -->
+        <div class="flex items-center justify-between gap-3 pt-2 border-t border-amber-200">
+          <button
+            id="btn-prev-q"
+            type="button"
+            onclick="prevQuestion()"
+            class="px-4 sm:px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 disabled:opacity-40 disabled:pointer-events-none border-2 border-amber-300 font-extrabold text-xs sm:text-sm text-amber-950 transition cursor-pointer"
+          >
+            ⬅️ Sebelumnya
+          </button>
+
+          <button
+            id="btn-next-q"
+            type="button"
+            onclick="nextOrFinishQuestion()"
+            class="btn-3d-purple text-white font-display font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md cursor-pointer"
+          >
+            Soal Berikutnya ➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RESULT & REVIEW SCREEN ==================== -->
+    <section id="view-result" class="hidden space-y-5 animate-pop-in">
+      <div class="royal-card rounded-3xl p-6 sm:p-8 text-center space-y-4">
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-amber-300 border-2 border-amber-600 text-4xl sm:text-5xl shadow-md mx-auto">
+          <span id="rank-icon">👑</span>
+        </div>
+
+        <div class="space-y-1">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-purple-700">
+            Gelar Kehormatan Kerajaan Nanas
+          </div>
+          <h2 id="rank-title" class="font-display text-2xl sm:text-4xl font-bold text-slate-900">
+            Penjaga Agung Kerajaan Nanas
+          </h2>
+          <p id="rank-message" class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto"></p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto pt-2">
+          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3">
+            <div class="text-xs font-bold text-amber-800">Skor Benar</div>
+            <div id="final-score-text" class="font-display text-2xl font-bold text-slate-900">0/60</div>
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3">
+            <div class="text-xs font-bold text-emerald-800">Persentase</div>
+            <div id="final-percent-text" class="font-display text-2xl font-bold text-emerald-700">0%</div>
+          </div>
+          <div class="bg-purple-50 border-2 border-purple-300 rounded-2xl p-3">
+            <div class="text-xs font-bold text-purple-800">Koin Nanas</div>
+            <div id="final-coins-text" class="font-display text-2xl font-bold text-purple-800">0 🍍</div>
+          </div>
+          <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3">
+            <div class="text-xs font-bold text-rose-800">Perlu Diulang</div>
+            <div id="final-wrong-text" class="font-display text-2xl font-bold text-rose-700">0</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-3">
+          <button
+            type="button"
+            onclick="startQuizSession()"
+            class="btn-3d-gold text-slate-950 font-display font-bold text-base sm:text-lg px-6 py-3 rounded-2xl cursor-pointer"
+          >
+            🔄 Main Lagi (Acak Ulang)
+          </button>
+          <button
+            type="button"
+            onclick="openAnswerKeyModal()"
+            class="btn-3d-emerald text-white font-display font-bold text-sm sm:text-base px-5 py-3 rounded-2xl cursor-pointer"
+          >
+            🔑 Cek Kunci Jawaban Lengkap
+          </button>
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-extrabold text-sm transition cursor-pointer"
+          >
+            🖨️ Cetak Hasil
+          </button>
+          <button
+            type="button"
+            onclick="showLobby()"
+            class="px-5 py-3 rounded-2xl bg-purple-100 hover:bg-purple-200 border-2 border-purple-300 text-purple-950 font-extrabold text-sm transition cursor-pointer"
+          >
+            🏰 Kembali ke Beranda
+          </button>
+        </div>
+      </div>
+
+      <div class="royal-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-3">
+          <h3 class="font-display text-xl font-bold text-slate-900">
+            📝 Rekap Jawaban &amp; Pembahasan Soal
+          </h3>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="filter-rev-all"
+              onclick="setReviewFilter('all')"
+              class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-purple-800 text-white cursor-pointer"
+            >
+              Semua
+            </button>
+            <button
+              type="button"
+              id="filter-rev-wrong"
+              onclick="setReviewFilter('wrong')"
+              class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-100 text-rose-900 hover:bg-rose-200 cursor-pointer"
+            >
+              Salah / Belum Dijawab
+            </button>
+            <button
+              type="button"
+              id="filter-rev-correct"
+              onclick="setReviewFilter('correct')"
+              class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-900 hover:bg-emerald-200 cursor-pointer"
+            >
+              Benar
+            </button>
+          </div>
+        </div>
+
+        <div id="review-list" class="space-y-3 max-h-[600px] overflow-y-auto custom-scroll pr-1"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MODAL: KUNCI & PEMBAHASAN 60 SOAL ==================== -->
+    <div id="modal-key" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+      <div class="royal-card rounded-3xl w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden animate-pop-in">
+        <div class="bg-gradient-to-r from-purple-900 to-purple-800 text-amber-50 px-5 py-4 flex items-center justify-between gap-3">
+          <div>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-amber-300">
+              🔑 Kunci Jawaban &amp; Pembahasan ASAS B. Inggris Kelas 2
+            </h3>
+            <p class="text-xs text-purple-200">
+              Panduan guru &amp; siswa Kerajaan Nanas — 6 Topik Kisi-Kisi (60 Soal)
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="closeAnswerKeyModal()"
+            class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm cursor-pointer"
+          >
+            ✖ Tutup
+          </button>
+        </div>
+
+        <div class="p-4 sm:p-5 bg-amber-50/70 border-b border-amber-200 flex flex-wrap items-center justify-between gap-2">
+          <span id="key-modal-count" class="text-xs sm:text-sm font-extrabold text-slate-800">
+            Menampilkan 60 soal kisi-kisi
+          </span>
+          <select
+            id="key-topic-filter"
+            onchange="renderAnswerKeyList()"
+            class="rounded-xl border-2 border-amber-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 cursor-pointer"
+          >
+            <option value="ALL">Semua Topik (60 Soal)</option>
+            <option value="T1">1. Toys Vocabulary (10 Soal)</option>
+            <option value="T2">2. Numbers Vocabulary 11–20 (10 Soal)</option>
+            <option value="T3">3. Things in the Bedroom (10 Soal)</option>
+            <option value="T4">4. Is or Are Sentences (10 Soal)</option>
+            <option value="T5">5. Missing Letters Numbers (10 Soal)</option>
+            <option value="T6">6. Translate to Indonesian (10 Soal)</option>
+          </select>
+        </div>
+
+        <div id="key-list-container" class="p-4 sm:p-6 overflow-y-auto custom-scroll space-y-3 flex-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUBTOPICS = [
+      { id: 'T1', badge: 'TOPIK 1', name: '1. Toys Vocabulary (Kosakata Mainan)', count: 10 },
+      { id: 'T2', badge: 'TOPIK 2', name: '2. Numbers Vocabulary (11–20)', count: 10 },
+      { id: 'T3', badge: 'TOPIK 3', name: '3. Things in the Bedroom (Benda di Kamar)', count: 10 },
+      { id: 'T4', badge: 'TOPIK 4', name: '4. Completing Sentences with "is" or "are"', count: 10 },
+      { id: 'T5', badge: 'TOPIK 5', name: '5. Missing Letters in Number Words', count: 10 },
+      { id: 'T6', badge: 'TOPIK 6', name: '6. Translating English to Indonesian', count: 10 },
+    ];
+
+    /**
+     * Rich, colorful, story-book style SVG illustrations for Grade 2 kids.
+     * Every specific toy, bedroom item, number count, and grammar scene has its own dedicated drawing!
+     */
+    function buildQuestionSVG(visualKey, visualParam) {
+      const p = String(visualParam || '');
+
+      const illustrations = {
+        ball: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <defs>
+              <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#BAE6FD"/><stop offset="100%" stop-color="#E0F2FE"/></linearGradient>
+              <radialGradient id="ballShade" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="75%" stop-color="#F1F5F9"/><stop offset="100%" stop-color="#CBD5E1"/></radialGradient>
+            </defs>
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="url(#skyB)" stroke="#38BDF8" stroke-width="3"/>
+            <circle cx="268" cy="42" r="20" fill="#FDE047" stroke="#F59E0B" stroke-width="2.5"/>
+            <path d="M4 138 Q160 124 316 138 V186 H4 Z" fill="#4ADE80"/>
+            <ellipse cx="160" cy="148" rx="46" ry="10" fill="#15803D" opacity="0.28"/>
+            <circle cx="160" cy="94" r="48" fill="url(#ballShade)" stroke="#1E293B" stroke-width="3.5"/>
+            <polygon points="160,64 179,78 172,101 148,101 141,78" fill="#1E293B"/>
+            <polygon points="160,46 173,54 160,64 147,54" fill="#6D28D9"/>
+            <polygon points="205,82 197,97 179,78 193,68" fill="#6D28D9"/>
+            <polygon points="115,82 123,97 141,78 127,68" fill="#6D28D9"/>
+            <polygon points="184,132 172,101 193,108" fill="#6D28D9"/>
+            <polygon points="136,132 148,101 127,108" fill="#6D28D9"/>
+            <circle cx="143" cy="70" r="6" fill="#FFFFFF" opacity="0.7"/>
+          </svg>`,
+
+        doll: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#FDF2F8" stroke="#F472B6" stroke-width="3"/>
+            <circle cx="62" cy="42" r="14" fill="#FBCFE8"/><circle cx="258" cy="48" r="18" fill="#FBCFE8"/>
+            <ellipse cx="160" cy="166" rx="44" ry="9" fill="#DB2777" opacity="0.2"/>
+            <!-- Hair pigtails -->
+            <circle cx="128" cy="54" r="16" fill="#92400E" stroke="#451A03" stroke-width="2.5"/>
+            <circle cx="192" cy="54" r="16" fill="#92400E" stroke="#451A03" stroke-width="2.5"/>
+            <circle cx="137" cy="46" r="5" fill="#F43F5E"/><circle cx="183" cy="46" r="5" fill="#F43F5E"/>
+            <!-- Head -->
+            <circle cx="160" cy="60" r="24" fill="#FDE68A" stroke="#92400E" stroke-width="2.5"/>
+            <path d="M137 54 Q160 36 183 54" fill="#92400E"/>
+            <circle cx="151" cy="60" r="3" fill="#1E293B"/><circle cx="169" cy="60" r="3" fill="#1E293B"/>
+            <circle cx="146" cy="66" r="3.5" fill="#FDA4AF"/><circle cx="174" cy="66" r="3.5" fill="#FDA4AF"/>
+            <path d="M153 68 Q160 75 167 68" stroke="#BE185D" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Arms & Legs -->
+            <path d="M136 92 L112 114" stroke="#FDE68A" stroke-width="9" stroke-linecap="round"/>
+            <path d="M184 92 L208 114" stroke="#FDE68A" stroke-width="9" stroke-linecap="round"/>
+            <line x1="148" y1="138" x2="148" y2="160" stroke="#FDE68A" stroke-width="9" stroke-linecap="round"/>
+            <line x1="172" y1="138" x2="172" y2="160" stroke="#FDE68A" stroke-width="9" stroke-linecap="round"/>
+            <ellipse cx="146" cy="162" rx="9" ry="5" fill="#EC4899"/><ellipse cx="174" cy="162" rx="9" ry="5" fill="#EC4899"/>
+            <!-- Dress -->
+            <path d="M138 86 H182 L198 140 H122 Z" fill="#A855F7" stroke="#581C87" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M132 114 H188" stroke="#FDE047" stroke-width="4"/>
+            <circle cx="160" cy="100" r="5" fill="#FDE047"/>
+          </svg>`,
+
+        kite: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
+            <!-- Clouds -->
+            <g fill="#FFFFFF" opacity="0.9">
+              <circle cx="62" cy="48" r="16"/><circle cx="78" cy="44" r="20"/><circle cx="96" cy="48" r="15"/>
+              <circle cx="242" cy="134" r="15"/><circle cx="260" cy="130" r="19"/><circle cx="276" cy="135" r="14"/>
+            </g>
+            <!-- String -->
+            <path d="M168 122 Q132 146 94 176" stroke="#475569" stroke-width="2.5" fill="none" stroke-dasharray="5 3"/>
+            <!-- Tail & Bows -->
+            <path d="M168 122 Q196 144 228 164" stroke="#F59E0B" stroke-width="3" fill="none"/>
+            <polygon points="184,134 192,130 192,142" fill="#EF4444"/><polygon points="200,134 192,130 192,142" fill="#EF4444"/>
+            <polygon points="206,150 214,146 214,158" fill="#8B5CF6"/><polygon points="222,150 214,146 214,158" fill="#8B5CF6"/>
+            <!-- Diamond Kite -->
+            <polygon points="168,20 214,70 168,122 122,70" fill="#FFD400" stroke="#B45309" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="168,20 214,70 168,70" fill="#FB7185"/>
+            <polygon points="122,70 168,70 168,122" fill="#34D399"/>
+            <line x1="168" y1="20" x2="168" y2="122" stroke="#1E293B" stroke-width="2.5"/>
+            <line x1="122" y1="70" x2="214" y2="70" stroke="#1E293B" stroke-width="2.5"/>
+          </svg>`,
+
+        car: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#ECFDF5" stroke="#10B981" stroke-width="3"/>
+            <rect x="4" y="142" width="312" height="44" rx="14" fill="#CBD5E1"/>
+            <line x1="20" y1="164" x2="300" y2="164" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="18 14"/>
+            <!-- Car Body -->
+            <path d="M84 114 L104 72 H194 L218 114 H246 C254 114 260 120 260 128 V142 H66 V126 C66 119 72 114 84 114 Z" fill="#EF4444" stroke="#7F1D1D" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Windows -->
+            <path d="M111 78 H146 V108 H94 Z" fill="#BAE6FD" stroke="#7F1D1D" stroke-width="2"/>
+            <path d="M154 78 H189 L206 108 H154 Z" fill="#BAE6FD" stroke="#7F1D1D" stroke-width="2"/>
+            <!-- Headlight & Stripe -->
+            <rect x="246" y="120" width="12" height="10" rx="3" fill="#FDE047" stroke="#B45309" stroke-width="1.5"/>
+            <rect x="74" y="123" width="164" height="7" rx="3" fill="#FACC15"/>
+            <!-- Wheels -->
+            <circle cx="110" cy="144" r="20" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="110" cy="144" r="9" fill="#E2E8F0"/>
+            <circle cx="216" cy="144" r="20" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="216" cy="144" r="9" fill="#E2E8F0"/>
+          </svg>`,
+
+        robot: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#EEF2FF" stroke="#6366F1" stroke-width="3"/>
+            <ellipse cx="160" cy="170" rx="46" ry="8" fill="#4338CA" opacity="0.2"/>
+            <!-- Antenna -->
+            <line x1="160" y1="18" x2="160" y2="36" stroke="#334155" stroke-width="4"/>
+            <circle cx="160" cy="15" r="7" fill="#EF4444" stroke="#7F1D1D" stroke-width="2"/>
+            <!-- Head -->
+            <rect x="126" y="36" width="68" height="44" rx="12" fill="#94A3B8" stroke="#1E293B" stroke-width="3"/>
+            <circle cx="145" cy="55" r="8" fill="#FDE047" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="175" cy="55" r="8" fill="#FDE047" stroke="#1E293B" stroke-width="2"/>
+            <rect x="144" y="68" width="32" height="6" rx="3" fill="#1E293B"/>
+            <!-- Arms -->
+            <rect x="92" y="92" width="24" height="44" rx="8" fill="#64748B" stroke="#1E293B" stroke-width="2.5"/>
+            <rect x="204" y="92" width="24" height="44" rx="8" fill="#64748B" stroke="#1E293B" stroke-width="2.5"/>
+            <!-- Torso -->
+            <rect x="118" y="84" width="84" height="58" rx="12" fill="#3B82F6" stroke="#1E3A8A" stroke-width="3"/>
+            <rect x="132" y="96" width="56" height="32" rx="6" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="2"/>
+            <circle cx="146" cy="112" r="5" fill="#EF4444"/><circle cx="160" cy="112" r="5" fill="#22C55E"/><circle cx="174" cy="112" r="5" fill="#F59E0B"/>
+            <!-- Legs -->
+            <rect x="132" y="142" width="18" height="24" rx="4" fill="#475569" stroke="#1E293B" stroke-width="2.5"/>
+            <rect x="170" y="142" width="18" height="24" rx="4" fill="#475569" stroke="#1E293B" stroke-width="2.5"/>
+          </svg>`,
+
+        puzzle: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3"/>
+            <!-- 4 interlocking jigsaw pieces -->
+            <g stroke="#1E293B" stroke-width="3" stroke-linejoin="round">
+              <path d="M96 34 H158 V62 C170 62 170 80 158 80 V96 H134 C134 108 116 108 116 96 H96 Z" fill="#F43F5E"/>
+              <path d="M158 34 H220 V96 H198 C198 84 180 84 180 96 H158 V80 C170 80 170 62 158 62 Z" fill="#3B82F6"/>
+              <path d="M96 96 H116 C116 108 134 108 134 96 H158 V116 C146 116 146 134 158 134 V156 H96 Z" fill="#22C55E"/>
+              <path d="M158 96 H180 C180 84 198 84 198 96 H220 V156 H158 V134 C146 134 146 116 158 116 Z" fill="#FACC15"/>
+            </g>
+          </svg>`,
+
+        teddy: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#FFF7ED" stroke="#FB923C" stroke-width="3"/>
+            <!-- Ears -->
+            <circle cx="126" cy="40" r="16" fill="#B45309" stroke="#451A03" stroke-width="3"/>
+            <circle cx="126" cy="40" r="8" fill="#FDE68A"/>
+            <circle cx="194" cy="40" r="16" fill="#B45309" stroke="#451A03" stroke-width="3"/>
+            <circle cx="194" cy="40" r="8" fill="#FDE68A"/>
+            <!-- Head -->
+            <circle cx="160" cy="64" r="32" fill="#D97706" stroke="#451A03" stroke-width="3"/>
+            <ellipse cx="160" cy="72" rx="14" ry="11" fill="#FDE68A"/>
+            <circle cx="148" cy="56" r="3.5" fill="#1E293B"/><circle cx="172" cy="56" r="3.5" fill="#1E293B"/>
+            <ellipse cx="160" cy="68" rx="5" ry="3.5" fill="#451A03"/>
+            <path d="M153 75 Q160 81 167 75" stroke="#451A03" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Body & Limbs -->
+            <ellipse cx="160" cy="128" rx="36" ry="38" fill="#D97706" stroke="#451A03" stroke-width="3"/>
+            <ellipse cx="160" cy="130" rx="20" ry="23" fill="#FDE68A"/>
+            <ellipse cx="114" cy="114" rx="16" ry="11" transform="rotate(-25 114 114)" fill="#B45309" stroke="#451A03" stroke-width="2.5"/>
+            <ellipse cx="206" cy="114" rx="16" ry="11" transform="rotate(25 206 114)" fill="#B45309" stroke="#451A03" stroke-width="2.5"/>
+            <circle cx="132" cy="160" r="15" fill="#B45309" stroke="#451A03" stroke-width="2.5"/><circle cx="132" cy="160" r="7" fill="#FDE68A"/>
+            <circle cx="188" cy="160" r="15" fill="#B45309" stroke="#451A03" stroke-width="2.5"/><circle cx="188" cy="160" r="7" fill="#FDE68A"/>
+          </svg>`,
+
+        yoyo: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#F3E8FF" stroke="#A855F7" stroke-width="3"/>
+            <!-- String loop -->
+            <circle cx="136" cy="30" r="9" fill="none" stroke="#475569" stroke-width="3"/>
+            <path d="M138 39 Q142 74 164 102" stroke="#475569" stroke-width="3" fill="none"/>
+            <!-- Motion arrows -->
+            <path d="M222 86 V142" stroke="#16A34A" stroke-width="3.5" stroke-linecap="round"/>
+            <polyline points="214,96 222,84 230,96" fill="none" stroke="#16A34A" stroke-width="3.5" stroke-linecap="round"/>
+            <polyline points="214,132 222,144 230,132" fill="none" stroke="#16A34A" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Yo-yo disc -->
+            <circle cx="164" cy="126" r="38" fill="#F43F5E" stroke="#881337" stroke-width="3.5"/>
+            <circle cx="164" cy="126" r="24" fill="#FACC15" stroke="#881337" stroke-width="2.5"/>
+            <polygon points="164,108 169,120 182,120 172,128 175,140 164,133 153,140 156,128 146,120 159,120" fill="#6D28D9"/>
+          </svg>`,
+
+        train: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="3"/>
+            <line x1="22" y1="158" x2="298" y2="158" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+            <!-- Smoke puffs -->
+            <circle cx="96" cy="42" r="10" fill="#FFFFFF"/><circle cx="114" cy="32" r="13" fill="#FFFFFF"/><circle cx="136" cy="26" r="15" fill="#FFFFFF"/>
+            <!-- Engine -->
+            <rect x="86" y="54" width="16" height="28" rx="3" fill="#334155"/>
+            <rect x="74" y="80" width="76" height="52" rx="8" fill="#2563EB" stroke="#1E3A8A" stroke-width="3"/>
+            <rect x="114" y="58" width="36" height="32" rx="6" fill="#FACC15" stroke="#B45309" stroke-width="2.5"/>
+            <rect x="122" y="66" width="20" height="16" rx="3" fill="#E0F2FE"/>
+            <!-- Connector & Carriage -->
+            <line x1="150" y1="122" x2="172" y2="122" stroke="#1E293B" stroke-width="5"/>
+            <rect x="172" y="84" width="76" height="48" rx="8" fill="#16A34A" stroke="#14532D" stroke-width="3"/>
+            <rect x="184" y="94" width="20" height="18" rx="3" fill="#FEF08A"/><rect x="214" y="94" width="20" height="18" rx="3" fill="#FEF08A"/>
+            <!-- Wheels -->
+            <circle cx="94" cy="140" r="14" fill="#1E293B"/><circle cx="94" cy="140" r="6" fill="#FACC15"/>
+            <circle cx="132" cy="140" r="14" fill="#1E293B"/><circle cx="132" cy="140" r="6" fill="#FACC15"/>
+            <circle cx="192" cy="140" r="14" fill="#1E293B"/><circle cx="192" cy="140" r="6" fill="#FACC15"/>
+            <circle cx="230" cy="140" r="14" fill="#1E293B"/><circle cx="230" cy="140" r="6" fill="#FACC15"/>
+          </svg>`,
+
+        blocks: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#FEFCE8" stroke="#EAB308" stroke-width="3"/>
+            <line x1="36" y1="162" x2="284" y2="162" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+            <!-- Bottom 2 blocks -->
+            <rect x="92" y="106" width="54" height="54" rx="8" fill="#EF4444" stroke="#7F1D1D" stroke-width="3"/>
+            <text x="119" y="142" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="28" fill="#FFFFFF">A</text>
+            <rect x="156" y="106" width="54" height="54" rx="8" fill="#3B82F6" stroke="#1E3A8A" stroke-width="3"/>
+            <text x="183" y="142" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="28" fill="#FFFFFF">B</text>
+            <!-- Top block -->
+            <rect x="124" y="48" width="54" height="54" rx="8" fill="#22C55E" stroke="#14532D" stroke-width="3"/>
+            <text x="151" y="84" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="28" fill="#FFFFFF">C</text>
+          </svg>`,
+
+        numberCount: (() => {
+          const count = Math.max(1, Math.min(20, parseInt(p, 10) || 12));
+          let items = '';
+          const cols = 5;
+          for (let i = 0; i < count; i++) {
+            const col = i % cols;
+            const row = Math.floor(i / cols);
+            const cx = 132 + col * 34;
+            const cy = 38 + row * 38;
+            items += `
+              <g transform="translate(${cx},${cy})">
+                <path d="M0 -13 L-5 -5 L0 -7 L5 -5 Z" fill="#15803D"/>
+                <ellipse cx="0" cy="5" rx="9" ry="11" fill="#FFD400" stroke="#B45309" stroke-width="1.8"/>
+              </g>`;
+          }
+          return `
+            <svg viewBox="0 0 320 190" class="w-full h-full">
+              <rect x="4" y="4" width="312" height="182" rx="22" fill="#F3E8FF" stroke="#9333EA" stroke-width="3"/>
+              <rect x="18" y="34" width="88" height="122" rx="18" fill="#FFD400" stroke="#B45309" stroke-width="3"/>
+              <text x="62" y="106" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="44" fill="#4C1D95">${count}</text>
+              <text x="62" y="134" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11" fill="#78350F">COUNT THEM!</text>
+              ${items}
+            </svg>`;
+        })(),
+
+        pillow: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#EFF6FF" stroke="#3B82F6" stroke-width="3"/>
+            <ellipse cx="160" cy="156" rx="88" ry="12" fill="#1D4ED8" opacity="0.16"/>
+            <path d="M72 56 Q160 44 248 56 Q260 96 248 136 Q160 148 72 136 Q60 96 72 56 Z" fill="#FFFFFF" stroke="#2563EB" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M88 70 Q160 62 232 70" stroke="#93C5FD" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="160" cy="96" r="12" fill="#FDE047" stroke="#F59E0B" stroke-width="2"/>
+          </svg>`,
+
+        bolster: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#FDF4FF" stroke="#C026D3" stroke-width="3"/>
+            <ellipse cx="160" cy="144" rx="108" ry="12" fill="#86198F" opacity="0.16"/>
+            <rect x="52" y="68" width="216" height="58" rx="29" fill="#F5D0FE" stroke="#86198F" stroke-width="3.5"/>
+            <ellipse cx="64" cy="97" rx="12" ry="27" fill="#E879F9" stroke="#86198F" stroke-width="2.5"/>
+            <ellipse cx="256" cy="97" rx="12" ry="27" fill="#E879F9" stroke="#86198F" stroke-width="2.5"/>
+            <line x1="115" y1="69" x2="115" y2="125" stroke="#C026D3" stroke-width="2.5" stroke-dasharray="5 4"/>
+            <line x1="205" y1="69" x2="205" y2="125" stroke="#C026D3" stroke-width="2.5" stroke-dasharray="5 4"/>
+          </svg>`,
+
+        blanket: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#FFFBEB" stroke="#F59E0B" stroke-width="3"/>
+            <!-- Cozy folded quilt/blanket -->
+            <rect x="68" y="46" width="184" height="98" rx="16" fill="#6D28D9" stroke="#3B0764" stroke-width="3.5"/>
+            <rect x="68" y="46" width="184" height="26" rx="12" fill="#FACC15" stroke="#3B0764" stroke-width="3"/>
+            <circle cx="114" cy="106" r="11" fill="#F472B6"/><circle cx="160" cy="106" r="11" fill="#34D399"/><circle cx="206" cy="106" r="11" fill="#38BDF8"/>
+            <path d="M84 152 V166 M114 152 V166 M144 152 V166 M174 152 V166 M204 152 V166 M234 152 V166" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+          </svg>`,
+
+        bed: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+            <!-- Headboard & Footboard -->
+            <rect x="52" y="42" width="16" height="118" rx="6" fill="#92400E" stroke="#451A03" stroke-width="2.5"/>
+            <rect x="252" y="76" width="16" height="84" rx="6" fill="#92400E" stroke="#451A03" stroke-width="2.5"/>
+            <!-- Mattress & Frame -->
+            <rect x="68" y="114" width="184" height="26" rx="4" fill="#B45309" stroke="#451A03" stroke-width="2.5"/>
+            <rect x="68" y="92" width="184" height="24" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>
+            <!-- Pillow & Blanket -->
+            <rect x="76" y="76" width="46" height="18" rx="7" fill="#FDE047" stroke="#B45309" stroke-width="2"/>
+            <path d="M126 92 H250 V116 H126 Z" fill="#10B981" stroke="#065F46" stroke-width="2"/>
+          </svg>`,
+
+        mat: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#ECFDF5" stroke="#10B981" stroke-width="3"/>
+            <!-- Wooden floor lines -->
+            <line x1="20" y1="50" x2="300" y2="50" stroke="#D1FAE5" stroke-width="3"/>
+            <line x1="20" y1="145" x2="300" y2="145" stroke="#D1FAE5" stroke-width="3"/>
+            <!-- Floor Mat -->
+            <rect x="64" y="54" width="192" height="84" rx="14" fill="#F59E0B" stroke="#92400E" stroke-width="3.5"/>
+            <rect x="80" y="68" width="160" height="56" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <path d="M52 68 H64 M52 86 H64 M52 104 H64 M52 122 H64 M256 68 H268 M256 86 H268 M256 104 H268 M256 122 H268" stroke="#92400E" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>`,
+
+        lamp: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#1E1B4B" stroke="#6366F1" stroke-width="3"/>
+            <!-- Warm light glow -->
+            <polygon points="116,96 204,96 238,168 82,168" fill="#FEF08A" opacity="0.28"/>
+            <!-- Lampshade -->
+            <polygon points="126,38 194,38 214,96 106,96" fill="#FACC15" stroke="#CA8A04" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Stand & Base -->
+            <rect x="154" y="96" width="12" height="48" fill="#E2E8F0"/>
+            <ellipse cx="160" cy="148" rx="34" ry="10" fill="#94A3B8" stroke="#475569" stroke-width="2.5"/>
+          </svg>`,
+
+        wardrobe: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#FFFBEB" stroke="#D97706" stroke-width="3"/>
+            <rect x="98" y="22" width="124" height="148" rx="10" fill="#B45309" stroke="#451A03" stroke-width="3.5"/>
+            <line x1="160" y1="24" x2="160" y2="168" stroke="#451A03" stroke-width="3"/>
+            <rect x="110" y="34" width="38" height="122" rx="4" fill="#D97706"/>
+            <rect x="172" y="34" width="38" height="122" rx="4" fill="#D97706"/>
+            <circle cx="150" cy="95" r="4.5" fill="#FDE047"/><circle cx="170" cy="95" r="4.5" fill="#FDE047"/>
+          </svg>`,
+
+        curtain: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#F0F9FF" stroke="#0284C7" stroke-width="3"/>
+            <!-- Window -->
+            <rect x="88" y="34" width="144" height="126" rx="8" fill="#BAE6FD" stroke="#0369A1" stroke-width="3"/>
+            <line x1="160" y1="34" x2="160" y2="160" stroke="#0369A1" stroke-width="3"/>
+            <line x1="88" y1="97" x2="232" y2="97" stroke="#0369A1" stroke-width="3"/>
+            <!-- Curtain rod & drapes -->
+            <rect x="66" y="22" width="188" height="8" rx="4" fill="#78350F"/>
+            <path d="M76 30 H126 Q116 96 130 164 H76 Z" fill="#F43F5E" stroke="#881337" stroke-width="2.5"/>
+            <path d="M194 30 H244 V164 H190 Q204 96 194 30 Z" fill="#F43F5E" stroke="#881337" stroke-width="2.5"/>
+          </svg>`,
+
+        clock: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#F5F3FF" stroke="#7C3AED" stroke-width="3"/>
+            <circle cx="160" cy="95" r="64" fill="#FFD400" stroke="#B45309" stroke-width="4"/>
+            <circle cx="160" cy="95" r="52" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.5"/>
+            <text x="160" y="58" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="14" fill="#1E293B">12</text>
+            <text x="200" y="100" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="14" fill="#1E293B">3</text>
+            <text x="160" y="140" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="14" fill="#1E293B">6</text>
+            <text x="120" y="100" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="14" fill="#1E293B">9</text>
+            <line x1="160" y1="95" x2="160" y2="64" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+            <line x1="160" y1="95" x2="186" y2="95" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="160" cy="95" r="5" fill="#6D28D9"/>
+          </svg>`,
+
+        mirror: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#FDF2F8" stroke="#EC4899" stroke-width="3"/>
+            <ellipse cx="160" cy="95" rx="46" ry="68" fill="#FACC15" stroke="#B45309" stroke-width="4"/>
+            <ellipse cx="160" cy="95" rx="36" ry="56" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
+            <line x1="142" y1="64" x2="168" y2="48" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+            <line x1="138" y1="82" x2="176" y2="58" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          </svg>`,
+
+        grammarSingle: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#ECFDF5" stroke="#10B981" stroke-width="3"/>
+            <rect x="26" y="34" width="110" height="122" rx="18" fill="#10B981" stroke="#065F46" stroke-width="3"/>
+            <text x="81" y="96" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="42" fill="#FFFFFF">1</text>
+            <text x="81" y="128" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="#ECFDF5">ONE ITEM</text>
+            <!-- Single Object (Mat / Doll / Lamp) -->
+            <rect x="164" y="62" width="124" height="66" rx="14" fill="#F59E0B" stroke="#92400E" stroke-width="3"/>
+            <rect x="176" y="74" width="100" height="42" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2" stroke-dasharray="5 3"/>
+          </svg>`,
+
+        grammarPlural: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#F3E8FF" stroke="#7E22CE" stroke-width="3"/>
+            <rect x="26" y="34" width="110" height="122" rx="18" fill="#7C3AED" stroke="#4C1D95" stroke-width="3"/>
+            <text x="81" y="96" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="38" fill="#FDE047">2+</text>
+            <text x="81" y="128" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="#FFFFFF">MANY ITEMS</text>
+            <!-- Multiple Pillows / Pineapples -->
+            <rect x="160" y="42" width="122" height="44" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
+            <rect x="160" y="102" width="122" height="44" rx="14" fill="#FDE047" stroke="#D97706" stroke-width="3"/>
+          </svg>`,
+
+        spellingCard: `
+          <svg viewBox="0 0 320 190" class="w-full h-full">
+            <rect x="4" y="4" width="312" height="182" rx="22" fill="#FEF9C3" stroke="#EAB308" stroke-width="3"/>
+            <rect x="86" y="24" width="148" height="58" rx="14" fill="#6D28D9" stroke="#3B0764" stroke-width="3"/>
+            <text x="160" y="63" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="34" fill="#FFD400">${p || '15'}</text>
+            <rect x="24" y="100" width="272" height="58" rx="14" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
+            <text x="160" y="138" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="24" fill="#1E293B">${visualParam || 'F I F T _ _ N'}</text>
+          </svg>`,
+      };
+
+      return illustrations[visualKey] || illustrations.ball;
+    }
+
+    /**
+     * =========================================================================
+     * BANK 60 SOAL ASAS B. INGGRIS KELAS 2
+     * - Pengantar Bahasa Inggris yang sederhana & ramah anak kelas 2 SD
+     * - Gambar ilustrasi khusus di setiap soal
+     * - Opsi pengecoh yang menantang & melatih ketelitian
+     * =========================================================================
+     */
+    const QUESTION_BANK = [
+      // ==================== TOPIK 1: TOYS VOCABULARY (10 SOAL: #1 - #10) ====================
+      {
+        id: 1,
+        topicId: 'T1',
+        subtopic: '1. Toys Vocabulary',
+        visualKey: 'ball',
+        visualParam: '',
+        visualCaption: 'Look at the round toy!',
+        q: 'Look at the picture. What toy is it?',
+        answer: 'Ball',
+        distractors: ['Doll', 'Kite', 'Blocks'],
+        explain: 'Gambar menunjukkan sebuah bola. Dalam Bahasa Inggris disebut "ball".'
+      },
+      {
+        id: 2,
+        topicId: 'T1',
+        subtopic: '1. Toys Vocabulary',
+        visualKey: 'doll',
+        visualParam: '',
+        visualCaption: 'Look at the cute toy!',
+        q: 'Look at the picture. She plays with a pretty ....',
+        answer: 'Doll',
+        distractors: ['Ball', 'Robot', 'Toy car'],
+        explain: 'Gambar menunjukkan boneka perempuan. Bahasa Inggrisnya adalah "doll".'
+      },
+      {
+        id: 3,
+        topicId: 'T1',
+        subtopic: '1. Toys Vocabulary',
+        visualKey: 'kite',
+        visualParam: '',
+        visualCaption: 'It flies high in the sky!',
+        q: 'Look at the picture. We fly a ... in the sky.',
+        answer: 'Kite',
+        distractors: ['Bike', 'Ball', 'Yo-yo'],
+        explain: 'Layang-layang yang terbang di langit disebut "kite" (hati-hati tertukar dengan "bike").'
+      },
+      {
+        id: 4,
+        topicId: 'T1',
+        subtopic: '1. Toys Vocabulary',
+        visualKey: 'car',
+        visualParam: '',
+        visualCaption: 'It has four wheels!',
+        q: 'Look at the picture. It is a red ....',
+        answer: 'Toy car',
+        distractors: ['Toy train', 'Teddy bear', 'Puzzle'],
+        explain: 'Mobil-mobilan beroda empat disebut "toy car".'
+      },
+      {
+        id: 5,
+        topicId: 'T1',
+        subtopic: '1. Toys Vocabulary',
+        visualKey: 'robot',
+        visualParam: '',
+        visualCaption: 'Beep-boop! A metal toy!',
+        q: 'Look at the picture. My brother has a cool ....',
+        answer: 'Robot',
+        distractors: ['Doll', 'Pillow', 'Clock'],
+        explain: 'Mainan robot dalam Bahasa Inggris adalah "robot".'
+      },
+      {
+        id: 6,
+        topicId: 'T1',
+        subtopic: '1. Toys Vocabulary',
+        visualKey: 'puzzle',
+        visualParam: '',
+        visualCaption: 'Put the pieces together!',
+        q: 'Look at the picture. We play a colorful ....',
+        answer: 'Puzzle',
+        distractors: ['Yo-yo', 'Kite', 'Blanket'],
+        explain: 'Potongan gambar yang disusun menjadi satu disebut "puzzle".'
+      },
+      {
+        id: 7,
+        topicId: 'T1',
+        subtopic: '1. Toys Vocabulary',
+        visualKey: 'teddy',
+        visualParam: '',
+        visualCaption: 'A soft brown bear!',
+        q: 'Look at the picture. It is a soft ....',
+        answer: 'Teddy bear',
+        distractors: ['Toy train', 'Toy car', 'Bolster'],
+        explain: 'Boneka beruang disebut "teddy bear".'
+      },
+      {
+        id: 8,
+        topicId: 'T1',
+        subtopic: '1. Toys Vocabulary',
+        visualKey: 'yoyo',
+        visualParam: '',
+        visualCaption: 'It goes up and down on a string!',
+        q: 'Look at the picture. What toy goes up and down?',
+        answer: 'Yo-yo',
+        distractors: ['Puzzle', 'Blocks', 'Ball'],
+        explain: 'Mainan bertali yang naik-turun disebut "yo-yo".'
+      },
+      {
+        id: 9,
+        topicId: 'T1',
+        subtopic: '1. Toys Vocabulary',
+        visualKey: 'train',
+        visualParam: '',
+        visualCaption: 'Choo-choo! Look at the carriages!',
+        q: 'Look at the picture. It is a long ....',
+        answer: 'Toy train',
+        distractors: ['Toy car', 'Kite', 'Robot'],
+        explain: 'Kereta mainan bergerbong disebut "toy train".'
+      },
+      {
+        id: 10,
+        topicId: 'T1',
+        subtopic: '1. Toys Vocabulary',
+        visualKey: 'blocks',
+        visualParam: '',
+        visualCaption: 'Letters A, B, and C!',
+        q: 'Look at the picture. We stack the toy ....',
+        answer: 'Blocks',
+        distractors: ['Balls', 'Dolls', 'Kites'],
+        explain: 'Balok-balok huruf yang ditumpuk disebut "blocks".'
+      },
+
+      // ==================== TOPIK 2: NUMBERS VOCABULARY 11-20 (10 SOAL: #11 - #20) ====================
+      {
+        id: 11,
+        topicId: 'T2',
+        subtopic: '2. Numbers Vocabulary (11–20)',
+        visualKey: 'numberCount',
+        visualParam: '11',
+        visualCaption: 'Count the pineapples: 11',
+        q: 'Look at the number 11. What is 11 in English?',
+        answer: 'Eleven',
+        distractors: ['Twelve', 'Twenty', 'Seven'],
+        explain: '11 dalam Bahasa Inggris adalah "eleven".'
+      },
+      {
+        id: 12,
+        topicId: 'T2',
+        subtopic: '2. Numbers Vocabulary (11–20)',
+        visualKey: 'numberCount',
+        visualParam: '12',
+        visualCaption: 'Count the pineapples: 12',
+        q: 'Look at the number 12. What is 12 in English?',
+        answer: 'Twelve',
+        distractors: ['Twenty', 'Eleven', 'Two'],
+        explain: '12 dalam Bahasa Inggris adalah "twelve" (jangan tertukar dengan "twenty" = 20).'
+      },
+      {
+        id: 13,
+        topicId: 'T2',
+        subtopic: '2. Numbers Vocabulary (11–20)',
+        visualKey: 'numberCount',
+        visualParam: '13',
+        visualCaption: 'Count the pineapples: 13',
+        q: 'Look at the number 13. Be careful! 13 in English is ....',
+        answer: 'Thirteen',
+        distractors: ['Thirty', 'Three', 'Fourteen'],
+        explain: '13 adalah "thirteen" (kalau 30 baru "thirty").'
+      },
+      {
+        id: 14,
+        topicId: 'T2',
+        subtopic: '2. Numbers Vocabulary (11–20)',
+        visualKey: 'numberCount',
+        visualParam: '14',
+        visualCaption: 'Count the pineapples: 14',
+        q: 'Look at the number 14. What is 14 in English?',
+        answer: 'Fourteen',
+        distractors: ['Forty', 'Four', 'Fifteen'],
+        explain: '14 adalah "fourteen" (kalau 40 adalah "forty").'
+      },
+      {
+        id: 15,
+        topicId: 'T2',
+        subtopic: '2. Numbers Vocabulary (11–20)',
+        visualKey: 'numberCount',
+        visualParam: '15',
+        visualCaption: 'Count the pineapples: 15',
+        q: 'Look at the number 15. What is 15 in English?',
+        answer: 'Fifteen',
+        distractors: ['Fifty', 'Five', 'Sixteen'],
+        explain: '15 adalah "fifteen" (kalau 50 adalah "fifty").'
+      },
+      {
+        id: 16,
+        topicId: 'T2',
+        subtopic: '2. Numbers Vocabulary (11–20)',
+        visualKey: 'numberCount',
+        visualParam: '16',
+        visualCaption: 'Count the pineapples: 16',
+        q: 'Look at the number 16. What is 16 in English?',
+        answer: 'Sixteen',
+        distractors: ['Sixty', 'Six', 'Seventeen'],
+        explain: '16 adalah "sixteen" (kalau 60 adalah "sixty").'
+      },
+      {
+        id: 17,
+        topicId: 'T2',
+        subtopic: '2. Numbers Vocabulary (11–20)',
+        visualKey: 'numberCount',
+        visualParam: '17',
+        visualCaption: 'Count the pineapples: 17',
+        q: 'Look at the number 17. What is 17 in English?',
+        answer: 'Seventeen',
+        distractors: ['Seventy', 'Seven', 'Eighteen'],
+        explain: '17 adalah "seventeen" (kalau 70 adalah "seventy").'
+      },
+      {
+        id: 18,
+        topicId: 'T2',
+        subtopic: '2. Numbers Vocabulary (11–20)',
+        visualKey: 'numberCount',
+        visualParam: '18',
+        visualCaption: 'Count the pineapples: 18',
+        q: 'Look at the number 18. What is 18 in English?',
+        answer: 'Eighteen',
+        distractors: ['Eighty', 'Eight', 'Nineteen'],
+        explain: '18 adalah "eighteen" (kalau 80 adalah "eighty").'
+      },
+      {
+        id: 19,
+        topicId: 'T2',
+        subtopic: '2. Numbers Vocabulary (11–20)',
+        visualKey: 'numberCount',
+        visualParam: '19',
+        visualCaption: 'Count the pineapples: 19',
+        q: 'Look at the number 19. What is 19 in English?',
+        answer: 'Nineteen',
+        distractors: ['Ninety', 'Nine', 'Eleven'],
+        explain: '19 adalah "nineteen" (kalau 90 adalah "ninety").'
+      },
+      {
+        id: 20,
+        topicId: 'T2',
+        subtopic: '2. Numbers Vocabulary (11–20)',
+        visualKey: 'numberCount',
+        visualParam: '20',
+        visualCaption: 'Count the pineapples: 20',
+        q: 'Look at the number 20. What is 20 in English?',
+        answer: 'Twenty',
+        distractors: ['Twelve', 'Two', 'Thirteen'],
+        explain: '20 adalah "twenty" (jangan tertukar dengan "twelve" = 12).'
+      },
+
+      // ==================== TOPIK 3: THINGS IN THE BEDROOM (10 SOAL: #21 - #30) ====================
+      {
+        id: 21,
+        topicId: 'T3',
+        subtopic: '3. Things in the Bedroom',
+        visualKey: 'pillow',
+        visualParam: '',
+        visualCaption: 'Soft cushion for your head!',
+        q: 'Look at the picture. I put my head on a soft ....',
+        answer: 'Pillow',
+        distractors: ['Bolster', 'Blanket', 'Mat'],
+        explain: 'Bantal kepala dalam Bahasa Inggris adalah "pillow".'
+      },
+      {
+        id: 22,
+        topicId: 'T3',
+        subtopic: '3. Things in the Bedroom',
+        visualKey: 'bolster',
+        visualParam: '',
+        visualCaption: 'Long cushion to hug!',
+        q: 'Look at the picture. It is a long ....',
+        answer: 'Bolster',
+        distractors: ['Pillow', 'Blanket', 'Curtain'],
+        explain: 'Guling yang panjang dalam Bahasa Inggris adalah "bolster".'
+      },
+      {
+        id: 23,
+        topicId: 'T3',
+        subtopic: '3. Things in the Bedroom',
+        visualKey: 'blanket',
+        visualParam: '',
+        visualCaption: 'Keeps you warm at night!',
+        q: 'Look at the picture. I use a warm ... when it is cold.',
+        answer: 'Blanket',
+        distractors: ['Pillow', 'Mat', 'Bed'],
+        explain: 'Selimut dalam Bahasa Inggris adalah "blanket".'
+      },
+      {
+        id: 24,
+        topicId: 'T3',
+        subtopic: '3. Things in the Bedroom',
+        visualKey: 'bed',
+        visualParam: '',
+        visualCaption: 'Where you sleep at night!',
+        q: 'Look at the picture. I sleep on my ....',
+        answer: 'Bed',
+        distractors: ['Mat', 'Desk', 'Chair'],
+        explain: 'Tempat tidur dalam Bahasa Inggris adalah "bed".'
+      },
+      {
+        id: 25,
+        topicId: 'T3',
+        subtopic: '3. Things in the Bedroom',
+        visualKey: 'mat',
+        visualParam: '',
+        visualCaption: 'On the floor beside the bed!',
+        q: 'Look at the picture. There is a ... on the floor.',
+        answer: 'Mat',
+        distractors: ['Bed', 'Lamp', 'Clock'],
+        explain: 'Keset atau alas lantai kecil disebut "mat".'
+      },
+      {
+        id: 26,
+        topicId: 'T3',
+        subtopic: '3. Things in the Bedroom',
+        visualKey: 'lamp',
+        visualParam: '',
+        visualCaption: 'Gives bright light in the dark!',
+        q: 'Look at the picture. Turn on the ... at night!',
+        answer: 'Lamp',
+        distractors: ['Mirror', 'Curtain', 'Bolster'],
+        explain: 'Lampu dalam Bahasa Inggris adalah "lamp".'
+      },
+      {
+        id: 27,
+        topicId: 'T3',
+        subtopic: '3. Things in the Bedroom',
+        visualKey: 'wardrobe',
+        visualParam: '',
+        visualCaption: 'Keep your clothes inside!',
+        q: 'Look at the picture. I put my clothes in the ....',
+        answer: 'Wardrobe',
+        distractors: ['Blanket', 'Pillow', 'Mat'],
+        explain: 'Lemari pakaian dalam Bahasa Inggris adalah "wardrobe".'
+      },
+      {
+        id: 28,
+        topicId: 'T3',
+        subtopic: '3. Things in the Bedroom',
+        visualKey: 'curtain',
+        visualParam: '',
+        visualCaption: 'Covers the bedroom window!',
+        q: 'Look at the picture. Close the window ... please.',
+        answer: 'Curtain',
+        distractors: ['Blanket', 'Carpet', 'Mirror'],
+        explain: 'Gorden/tirai jendela dalam Bahasa Inggris adalah "curtain".'
+      },
+      {
+        id: 29,
+        topicId: 'T3',
+        subtopic: '3. Things in the Bedroom',
+        visualKey: 'clock',
+        visualParam: '',
+        visualCaption: 'Tick-tock! Shows the time!',
+        q: 'Look at the picture. What time is it? Look at the ....',
+        answer: 'Clock',
+        distractors: ['Lamp', 'Mirror', 'Pillow'],
+        explain: 'Jam dinding/meja dalam Bahasa Inggris adalah "clock".'
+      },
+      {
+        id: 30,
+        topicId: 'T3',
+        subtopic: '3. Things in the Bedroom',
+        visualKey: 'mirror',
+        visualParam: '',
+        visualCaption: 'See your face inside!',
+        q: 'Look at the picture. I see my face in the ....',
+        answer: 'Mirror',
+        distractors: ['Clock', 'Window', 'Blanket'],
+        explain: 'Cermin dalam Bahasa Inggris adalah "mirror".'
+      },
+
+      // ==================== TOPIK 4: COMPLETING SENTENCES WITH "IS" OR "ARE" (10 SOAL: #31 - #40) ====================
+      {
+        id: 31,
+        topicId: 'T4',
+        subtopic: '4. Completing Sentences with "is" or "are"',
+        visualKey: 'grammarSingle',
+        visualParam: '',
+        visualCaption: '1 item = singular (a mat)',
+        q: 'Look at the clue (1 item). "There ___ a mat under the bed."',
+        answer: 'is',
+        distractors: ['are', 'am', 'two'],
+        explain: '"A mat" berarti 1 keset (tunggal), jadi pakai "is".'
+      },
+      {
+        id: 32,
+        topicId: 'T4',
+        subtopic: '4. Completing Sentences with "is" or "are"',
+        visualKey: 'grammarPlural',
+        visualParam: '',
+        visualCaption: '2+ items = plural (two pillows)',
+        q: 'Look at the clue (2 items). "There ___ two pillows on the bed."',
+        answer: 'are',
+        distractors: ['is', 'a', 'one'],
+        explain: '"Two pillows" berarti 2 bantal (lebih dari satu), jadi pakai "are".'
+      },
+      {
+        id: 33,
+        topicId: 'T4',
+        subtopic: '4. Completing Sentences with "is" or "are"',
+        visualKey: 'doll',
+        visualParam: '',
+        visualCaption: 'Count: 1 doll',
+        q: 'Look at the picture. "There ___ one doll on the floor."',
+        answer: 'is',
+        distractors: ['are', 'many', 'two'],
+        explain: '"One doll" hanya 1 boneka (tunggal), jadi memakai "is".'
+      },
+      {
+        id: 34,
+        topicId: 'T4',
+        subtopic: '4. Completing Sentences with "is" or "are"',
+        visualKey: 'grammarPlural',
+        visualParam: '',
+        visualCaption: 'Count: thirteen kites (13)',
+        q: 'Be careful! "There ___ thirteen kites in the sky."',
+        answer: 'are',
+        distractors: ['is', 'a', 'one'],
+        explain: '"Thirteen kites" berjumlah 13 (jamak), jadi memakai "are".'
+      },
+      {
+        id: 35,
+        topicId: 'T4',
+        subtopic: '4. Completing Sentences with "is" or "are"',
+        visualKey: 'blanket',
+        visualParam: '',
+        visualCaption: 'Count: 1 blanket',
+        q: 'Look at the picture. "There ___ a blanket on the bed."',
+        answer: 'is',
+        distractors: ['are', 'three', 'five'],
+        explain: '"A blanket" berarti 1 selimut (tunggal), jadi memakai "is".'
+      },
+      {
+        id: 36,
+        topicId: 'T4',
+        subtopic: '4. Completing Sentences with "is" or "are"',
+        visualKey: 'numberCount',
+        visualParam: '15',
+        visualCaption: 'Count: fifteen pineapples (15)',
+        q: 'Look at the picture. "There ___ fifteen pineapples in the basket."',
+        answer: 'are',
+        distractors: ['is', 'a', 'an'],
+        explain: '"Fifteen pineapples" berjumlah 15 (lebih dari satu), jadi memakai "are".'
+      },
+      {
+        id: 37,
+        topicId: 'T4',
+        subtopic: '4. Completing Sentences with "is" or "are"',
+        visualKey: 'lamp',
+        visualParam: '',
+        visualCaption: 'Count: 1 lamp',
+        q: 'Look at the picture. "There ___ a lamp next to the bed."',
+        answer: 'is',
+        distractors: ['are', 'ten', 'four'],
+        explain: '"A lamp" hanya 1 lampu (tunggal), jadi memakai "is".'
+      },
+      {
+        id: 38,
+        topicId: 'T4',
+        subtopic: '4. Completing Sentences with "is" or "are"',
+        visualKey: 'grammarPlural',
+        visualParam: '',
+        visualCaption: 'Count: five bolsters (5)',
+        q: 'Look at the clue. "There ___ five bolsters in the room."',
+        answer: 'are',
+        distractors: ['is', 'a', 'one'],
+        explain: '"Five bolsters" berjumlah 5 guling (jamak), jadi memakai "are".'
+      },
+      {
+        id: 39,
+        topicId: 'T4',
+        subtopic: '4. Completing Sentences with "is" or "are"',
+        visualKey: 'car',
+        visualParam: '',
+        visualCaption: 'Count: 1 toy car',
+        q: 'Look at the picture. "There ___ a red toy car on the mat."',
+        answer: 'is',
+        distractors: ['are', 'eleven', 'sixteen'],
+        explain: '"A red toy car" hanya 1 mobil-mobilan (tunggal), jadi memakai "is".'
+      },
+      {
+        id: 40,
+        topicId: 'T4',
+        subtopic: '4. Completing Sentences with "is" or "are"',
+        visualKey: 'grammarSingle',
+        visualParam: '',
+        visualCaption: 'Remember: 1 = is, 2+ = are',
+        q: 'Which rule is TRUE for "There is" and "There are"?',
+        answer: '"is" for 1 item, "are" for 2 or more items',
+        distractors: ['"is" for many items, "are" for 1 item', '"are" is always for 1 item', '"is" and "are" are the same'],
+        explain: '"is" digunakan untuk 1 benda, sedangkan "are" untuk benda lebih dari 1.'
+      },
+
+      // ==================== TOPIK 5: MISSING LETTERS IN NUMBERS (10 SOAL: #41 - #50) ====================
+      {
+        id: 41,
+        topicId: 'T5',
+        subtopic: '5. Missing Letters in Number Words',
+        visualKey: 'spellingCard',
+        visualParam: '15 = F I F T _ _ N',
+        visualCaption: 'Spell the number 15!',
+        q: 'Look at the card: 15 = F I F T _ _ N. What are the missing letters?',
+        answer: 'E - E (EE)',
+        distractors: ['A - I (AI)', 'I - E (IE)', 'O - U (OU)'],
+        explain: 'Ejaan 15 adalah FIFTEEN (F-I-F-T-E-E-N).'
+      },
+      {
+        id: 42,
+        topicId: 'T5',
+        subtopic: '5. Missing Letters in Number Words',
+        visualKey: 'spellingCard',
+        visualParam: '11 = E L _ V _ N',
+        visualCaption: 'Spell the number 11!',
+        q: 'Look at the card: 11 = E L _ V _ N. What are the missing letters?',
+        answer: 'E and E',
+        distractors: ['A and E', 'I and E', 'E and A'],
+        explain: 'Ejaan 11 adalah ELEVEN (E-L-E-V-E-N).'
+      },
+      {
+        id: 43,
+        topicId: 'T5',
+        subtopic: '5. Missing Letters in Number Words',
+        visualKey: 'spellingCard',
+        visualParam: '12 = T W _ L V _',
+        visualCaption: 'Spell the number 12!',
+        q: 'Look at the card: 12 = T W _ L V _. What are the missing letters?',
+        answer: 'E and E',
+        distractors: ['A and E', 'E and Y', 'I and E'],
+        explain: 'Ejaan 12 adalah TWELVE (T-W-E-L-V-E).'
+      },
+      {
+        id: 44,
+        topicId: 'T5',
+        subtopic: '5. Missing Letters in Number Words',
+        visualKey: 'spellingCard',
+        visualParam: '13 = T H I R T _ _ N',
+        visualCaption: 'Spell the number 13!',
+        q: 'Look at the card: 13 = T H I R T _ _ N. What are the missing letters?',
+        answer: 'E - E (EE)',
+        distractors: ['E - A (EA)', 'I - E (IE)', 'A - A (AA)'],
+        explain: 'Ejaan 13 adalah THIRTEEN (T-H-I-R-T-E-E-N).'
+      },
+      {
+        id: 45,
+        topicId: 'T5',
+        subtopic: '5. Missing Letters in Number Words',
+        visualKey: 'spellingCard',
+        visualParam: '14 = F O U R T _ _ N',
+        visualCaption: 'Spell the number 14!',
+        q: 'Look at the card: 14 = F O U R T _ _ N. What are the missing letters?',
+        answer: 'E - E (EE)',
+        distractors: ['I - A (IA)', 'E - A (EA)', 'O - E (OE)'],
+        explain: 'Ejaan 14 adalah FOURTEEN (F-O-U-R-T-E-E-N).'
+      },
+      {
+        id: 46,
+        topicId: 'T5',
+        subtopic: '5. Missing Letters in Number Words',
+        visualKey: 'spellingCard',
+        visualParam: '16 = S I X T _ _ N',
+        visualCaption: 'Spell the number 16!',
+        q: 'Look at the card: 16 = S I X T _ _ N. What are the missing letters?',
+        answer: 'E - E (EE)',
+        distractors: ['E - I (EI)', 'I - E (IE)', 'A - E (AE)'],
+        explain: 'Ejaan 16 adalah SIXTEEN (S-I-X-T-E-E-N).'
+      },
+      {
+        id: 47,
+        topicId: 'T5',
+        subtopic: '5. Missing Letters in Number Words',
+        visualKey: 'spellingCard',
+        visualParam: '17 = S E V E N T _ _ N',
+        visualCaption: 'Spell the number 17!',
+        q: 'Look at the card: 17 = S E V E N T _ _ N. What are the missing letters?',
+        answer: 'E - E (EE)',
+        distractors: ['I - E (IE)', 'E - A (EA)', 'O - O (OO)'],
+        explain: 'Ejaan 17 adalah SEVENTEEN (S-E-V-E-N-T-E-E-N).'
+      },
+      {
+        id: 48,
+        topicId: 'T5',
+        subtopic: '5. Missing Letters in Number Words',
+        visualKey: 'spellingCard',
+        visualParam: '18 = E I G H T _ _ N',
+        visualCaption: 'Spell the number 18!',
+        q: 'Look at the card: 18 = E I G H T _ _ N. What are the missing letters?',
+        answer: 'E - E (EE)',
+        distractors: ['A - E (AE)', 'I - I (II)', 'E - O (EO)'],
+        explain: 'Ejaan 18 adalah EIGHTEEN (E-I-G-H-T-E-E-N).'
+      },
+      {
+        id: 49,
+        topicId: 'T5',
+        subtopic: '5. Missing Letters in Number Words',
+        visualKey: 'spellingCard',
+        visualParam: '19 = N I N E T _ _ N',
+        visualCaption: 'Spell the number 19!',
+        q: 'Look at the card: 19 = N I N E T _ _ N. What are the missing letters?',
+        answer: 'E - E (EE)',
+        distractors: ['I - E (IE)', 'A - E (AE)', 'U - E (UE)'],
+        explain: 'Ejaan 19 adalah NINETEEN (N-I-N-E-T-E-E-N).'
+      },
+      {
+        id: 50,
+        topicId: 'T5',
+        subtopic: '5. Missing Letters in Number Words',
+        visualKey: 'spellingCard',
+        visualParam: '20 = T W _ N T _',
+        visualCaption: 'Spell the number 20!',
+        q: 'Look at the card: 20 = T W _ N T _. What are the missing letters?',
+        answer: 'E and Y',
+        distractors: ['E and E', 'A and Y', 'I and E'],
+        explain: 'Ejaan 20 adalah TWENTY (T-W-E-N-T-Y).'
+      },
+
+      // ==================== TOPIK 6: TRANSLATING ENGLISH TO INDONESIAN (10 SOAL: #51 - #60) ====================
+      {
+        id: 51,
+        topicId: 'T6',
+        subtopic: '6. Translating English to Indonesian',
+        visualKey: 'car',
+        visualParam: '',
+        visualCaption: 'I have one red toy car.',
+        q: 'Translate into Indonesian: "I have one red toy car."',
+        answer: 'Aku mempunyai satu mobil-mobilan merah.',
+        distractors: ['Aku mempunyai satu kereta mainan merah.', 'Ada dua mobil-mobilan di atas kasur.', 'Dia mempunyai satu boneka merah.'],
+        explain: '"I have" = Aku mempunyai, "one" = satu, "red toy car" = mobil-mobilan merah.'
+      },
+      {
+        id: 52,
+        topicId: 'T6',
+        subtopic: '6. Translating English to Indonesian',
+        visualKey: 'doll',
+        visualParam: '',
+        visualCaption: 'There is a doll on the bed.',
+        q: 'Translate into Indonesian: "There is a doll on the bed."',
+        answer: 'Ada sebuah boneka di atas tempat tidur.',
+        distractors: ['Ada sebuah bola di bawah tempat tidur.', 'Aku mempunyai boneka di dalam lemari.', 'Ada dua boneka di atas meja.'],
+        explain: '"There is a doll" = Ada sebuah boneka, "on the bed" = di atas tempat tidur.'
+      },
+      {
+        id: 53,
+        topicId: 'T6',
+        subtopic: '6. Translating English to Indonesian',
+        visualKey: 'pillow',
+        visualParam: '',
+        visualCaption: 'I have a soft pillow.',
+        q: 'Translate into Indonesian: "I have a soft pillow."',
+        answer: 'Aku mempunyai sebuah bantal yang empuk.',
+        distractors: ['Aku mempunyai sebuah guling yang panjang.', 'Ada sebuah keset di lantai.', 'Aku suka selimut baruku.'],
+        explain: '"I have" = Aku mempunyai, "a soft pillow" = sebuah bantal yang empuk.'
+      },
+      {
+        id: 54,
+        topicId: 'T6',
+        subtopic: '6. Translating English to Indonesian',
+        visualKey: 'numberCount',
+        visualParam: '15',
+        visualCaption: 'There are fifteen pineapples.',
+        q: 'Translate into Indonesian: "There are fifteen pineapples."',
+        answer: 'Ada lima belas buah nanas.',
+        distractors: ['Ada lima puluh buah nanas.', 'Ada dua belas buah nanas.', 'Aku mempunyai lima belas bola.'],
+        explain: '"There are" = Ada, "fifteen" = lima belas, "pineapples" = buah nanas.'
+      },
+      {
+        id: 55,
+        topicId: 'T6',
+        subtopic: '6. Translating English to Indonesian',
+        visualKey: 'blanket',
+        visualParam: '',
+        visualCaption: 'I like my purple blanket.',
+        q: 'Translate into Indonesian: "I like my purple blanket."',
+        answer: 'Aku suka selimut unguku.',
+        distractors: ['Aku suka guling unguku.', 'Aku mempunyai bantal ungu.', 'Ada selimut di atas kursi.'],
+        explain: '"I like" = Aku suka, "my purple blanket" = selimut unguku.'
+      },
+      {
+        id: 56,
+        topicId: 'T6',
+        subtopic: '6. Translating English to Indonesian',
+        visualKey: 'mat',
+        visualParam: '',
+        visualCaption: 'There is a mat under the bed.',
+        q: 'Translate into Indonesian: "There is a mat under the bed."',
+        answer: 'Ada sebuah keset di bawah tempat tidur.',
+        distractors: ['Ada sebuah keset di atas tempat tidur.', 'Ada sebuah lampu di dekat meja.', 'Aku membersihkan kamar tidur.'],
+        explain: '"Under the bed" = di bawah tempat tidur (hati-hati tertukar dengan "on" = di atas).'
+      },
+      {
+        id: 57,
+        topicId: 'T6',
+        subtopic: '6. Translating English to Indonesian',
+        visualKey: 'blocks',
+        visualParam: '',
+        visualCaption: 'I have twenty blocks.',
+        q: 'Translate into Indonesian: "I have twenty blocks."',
+        answer: 'Aku mempunyai dua puluh balok mainan.',
+        distractors: ['Aku mempunyai dua belas balok mainan.', 'Ada dua puluh bola di kotak.', 'Dia bermain layang-layang.'],
+        explain: '"Twenty" = dua puluh (bukan dua belas = twelve), "blocks" = balok mainan.'
+      },
+      {
+        id: 58,
+        topicId: 'T6',
+        subtopic: '6. Translating English to Indonesian',
+        visualKey: 'kite',
+        visualParam: '',
+        visualCaption: 'She plays with a kite.',
+        q: 'Translate into Indonesian: "She plays with a kite."',
+        answer: 'Dia bermain dengan sebuah layang-layang.',
+        distractors: ['Dia tidur dengan sebuah bantal.', 'Kami bermain dengan sebuah yoyo.', 'Ada layang-layang di atas lemari.'],
+        explain: '"She plays" = Dia bermain, "with a kite" = dengan sebuah layang-layang.'
+      },
+      {
+        id: 59,
+        topicId: 'T6',
+        subtopic: '6. Translating English to Indonesian',
+        visualKey: 'bolster',
+        visualParam: '',
+        visualCaption: 'There are two bolsters on the bed.',
+        q: 'Translate into Indonesian: "There are two bolsters on the bed."',
+        answer: 'Ada dua guling di atas tempat tidur.',
+        distractors: ['Ada dua bantal di atas tempat tidur.', 'Ada tiga guling di bawah meja.', 'Aku mempunyai dua boneka.'],
+        explain: '"Two bolsters" = dua guling (bukan bantal = pillows), "on the bed" = di atas tempat tidur.'
+      },
+      {
+        id: 60,
+        topicId: 'T6',
+        subtopic: '6. Translating English to Indonesian',
+        visualKey: 'bed',
+        visualParam: '',
+        visualCaption: 'We clean the bedroom together.',
+        q: 'Translate into Indonesian: "We clean the bedroom together."',
+        answer: 'Kami membersihkan kamar tidur bersama-sama.',
+        distractors: ['Kami tidur di kamar bersama-sama.', 'Mereka bermain di taman bersama-sama.', 'Dia menutup jendela kamar.'],
+        explain: '"We clean" = Kami membersihkan, "the bedroom" = kamar tidur, "together" = bersama-sama.'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * STATE APLIKASI
+     * =========================================================================
+     */
+    const state = {
+      orderMode: 'sequential',
+      topicFilter: 'ALL',
+      activeQuestions: [],
+      currentIndex: 0,
+      answers: {},
+      coins: 0,
+      bestScore: 0,
+      soundEnabled: true,
+      reviewFilter: 'all',
+    };
+
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now);
+          osc.stop(now + 0.33);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(170, now + 0.22);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.27);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.13);
+        }
+      } catch (e) {}
+    }
+
+    function showToast(message, icon = '🍍') {
+      const box = document.getElementById('toast-box');
+      const iconEl = document.getElementById('toast-icon');
+      const textEl = document.getElementById('toast-text');
+      iconEl.textContent = icon;
+      textEl.textContent = message;
+      box.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2800);
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+      showToast(state.soundEnabled ? 'Suara Kerajaan Nanas aktif!' : 'Suara dimatikan.', state.soundEnabled ? '🔊' : '🔇');
+    }
+
+    function fisherYatesShuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildShuffledChoices(questionObj, preferredCorrectIdx = null) {
+      const correctOpt = { text: questionObj.answer, isCorrect: true };
+      const wrongOpts = fisherYatesShuffle(questionObj.distractors).map((d) => ({
+        text: d,
+        isCorrect: false,
+      }));
+
+      let ordered;
+      if (typeof preferredCorrectIdx === 'number' && preferredCorrectIdx >= 0 && preferredCorrectIdx < 4) {
+        ordered = new Array(4);
+        ordered[preferredCorrectIdx] = correctOpt;
+        let dIdx = 0;
+        for (let i = 0; i < 4; i++) {
+          if (i !== preferredCorrectIdx) {
+            ordered[i] = wrongOpts[dIdx++];
+          }
+        }
+      } else {
+        ordered = fisherYatesShuffle([correctOpt, ...wrongOpts]);
+      }
+
+      const labels = ['A', 'B', 'C', 'D'];
+      return ordered.map((opt, idx) => ({
+        label: labels[idx],
+        text: opt.text,
+        isCorrect: opt.isCorrect,
+      }));
+    }
+
+    function generateBalancedSlots(totalCount) {
+      const basePattern = [0, 1, 2, 3];
+      const slots = [];
+      while (slots.length < totalCount) {
+        slots.push(...fisherYatesShuffle(basePattern));
+      }
+      return slots.slice(0, totalCount);
+    }
+
+    function getFilteredBaseQuestions() {
+      const filter = state.topicFilter;
+      if (filter === 'ALL') return QUESTION_BANK.slice();
+      return QUESTION_BANK.filter((q) => q.topicId === filter);
+    }
+
+    function handleTopicSelect(val) {
+      state.topicFilter = val;
+      const count = getFilteredBaseQuestions().length;
+      document.getElementById('selected-topic-count').textContent = `Siap dimainkan: ${count} soal terpilih.`;
+    }
+
+    function setQuestionOrderMode(mode) {
+      state.orderMode = mode;
+      const btnSeq = document.getElementById('mode-order-seq');
+      const btnShuf = document.getElementById('mode-order-shuffle');
+
+      if (mode === 'sequential') {
+        btnSeq.className = 'px-3 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition cursor-pointer bg-purple-700 text-white border-purple-900 shadow-sm';
+        btnShuf.className = 'px-3 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-slate-700 border-amber-300 hover:bg-amber-100';
+      } else {
+        btnShuf.className = 'px-3 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition cursor-pointer bg-purple-700 text-white border-purple-900 shadow-sm';
+        btnSeq.className = 'px-3 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-slate-700 border-amber-300 hover:bg-amber-100';
+      }
+    }
+
+    function renderKisiGrid() {
+      const grid = document.getElementById('kisi-grid');
+      grid.innerHTML = '';
+
+      SUBTOPICS.forEach((sub, index) => {
+        const isEven = index % 2 === 0;
+        const badgeClass = isEven
+          ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+          : 'bg-purple-100 text-purple-900 border-purple-300';
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.onclick = () => {
+          state.topicFilter = sub.id;
+          document.getElementById('topic-filter-select').value = sub.id;
+          handleTopicSelect(sub.id);
+          startQuizSession();
+        };
+        card.className =
+          'text-left p-3.5 rounded-2xl bg-amber-50/70 hover:bg-amber-100/90 border-2 border-amber-200 hover:border-amber-400 transition cursor-pointer flex flex-col justify-between gap-2';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg border ${badgeClass}">${sub.badge}</span>
+            <span class="text-xs font-extrabold text-amber-900">${sub.count} Soal</span>
+          </div>
+          <div class="font-bold text-xs sm:text-sm text-slate-800">${sub.name}</div>
+          <div class="text-[11px] font-bold text-purple-700">▶ Latihan topik ini</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function startQuizSession() {
+      let baseList = getFilteredBaseQuestions();
+      if (state.orderMode === 'shuffled') {
+        baseList = fisherYatesShuffle(baseList);
+      }
+
+      const balancedSlots = generateBalancedSlots(baseList.length);
+      state.activeQuestions = baseList.map((q, i) => ({
+        ...q,
+        choices: buildShuffledChoices(q, balancedSlots[i]),
+      }));
+
+      state.currentIndex = 0;
+      state.answers = {};
+      state.coins = 0;
+      updateCoinDisplay();
+
+      switchView('view-quiz');
+      renderNavigatorButtons();
+      renderCurrentQuestion();
+      playTone('click');
+      showToast(`Sesi dimulai! ${state.activeQuestions.length} soal ASAS siap dimainkan.`, '👑');
+    }
+
+    function reshuffleCurrentOptions() {
+      const qObj = state.activeQuestions[state.currentIndex];
+      if (!qObj) return;
+      if (state.answers[qObj.id]) {
+        showToast('Soal ini sudah dijawab. Mulai sesi baru untuk mengacak ulang!', 'ℹ️');
+        return;
+      }
+      const currentCorrectIdx = qObj.choices.findIndex((c) => c.isCorrect);
+      const candidates = [0, 1, 2, 3].filter((idx) => idx !== currentCorrectIdx);
+      const nextSlot = candidates[Math.floor(Math.random() * candidates.length)];
+      qObj.choices = buildShuffledChoices(qObj, nextSlot);
+      renderCurrentQuestion();
+      playTone('click');
+      showToast('Pilihan A, B, C, D diacak ulang!', '🔀');
+    }
+
+    function switchView(viewId) {
+      ['view-lobby', 'view-quiz', 'view-result'].forEach((id) => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showLobby() {
+      switchView('view-lobby');
+    }
+
+    function updateCoinDisplay(animate = false) {
+      const el = document.getElementById('coin-count');
+      el.textContent = state.coins;
+      const badge = document.getElementById('hud-coins');
+      if (animate) {
+        badge.classList.remove('animate-coin');
+        void badge.offsetWidth;
+        badge.classList.add('animate-coin');
+      }
+    }
+
+    function toggleNavigator() {
+      document.getElementById('question-navigator').classList.toggle('hidden');
+    }
+
+    function renderNavigatorButtons() {
+      const container = document.getElementById('navigator-buttons');
+      container.innerHTML = '';
+
+      state.activeQuestions.forEach((q, idx) => {
+        const ans = state.answers[q.id];
+        let cls = 'bg-white text-slate-700 border-amber-300 hover:bg-amber-100';
+        if (ans) {
+          cls = ans.isCorrect
+            ? 'bg-emerald-600 text-white border-emerald-800'
+            : 'bg-rose-600 text-white border-rose-800';
+        }
+        if (idx === state.currentIndex) {
+          cls += ' ring-2 ring-purple-700 ring-offset-1';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          state.currentIndex = idx;
+          renderCurrentQuestion();
+        };
+        btn.className = `py-1.5 rounded-lg border text-xs font-extrabold transition cursor-pointer ${cls}`;
+        container.appendChild(btn);
+      });
+
+      const answeredCount = Object.keys(state.answers).length;
+      document.getElementById('answered-count-label').textContent = answeredCount;
+    }
+
+    function renderCurrentQuestion() {
+      const total = state.activeQuestions.length;
+      const idx = state.currentIndex;
+      const qObj = state.activeQuestions[idx];
+      if (!qObj) return;
+
+      document.getElementById('q-counter-badge').textContent = `Soal ${idx + 1} / ${total}`;
+      document.getElementById('q-subtopic-badge').textContent = `${qObj.subtopic} (Kisi #${qObj.id})`;
+      document.getElementById('q-number-circle').textContent = idx + 1;
+      document.getElementById('question-text').textContent = qObj.q;
+
+      // Render Large Storybook Picture
+      document.getElementById('question-svg-holder').innerHTML = buildQuestionSVG(
+        qObj.visualKey,
+        qObj.visualParam
+      );
+      document.getElementById('question-visual-caption').textContent =
+        qObj.visualCaption || 'Look at the picture!';
+
+      const pct = ((idx + 1) / total) * 100;
+      document.getElementById('progress-bar-fill').style.width = `${pct}%`;
+
+      const allAns = Object.values(state.answers);
+      const correctCnt = allAns.filter((a) => a.isCorrect).length;
+      const wrongCnt = allAns.filter((a) => !a.isCorrect).length;
+      document.getElementById('stat-correct').textContent = correctCnt;
+      document.getElementById('stat-wrong').textContent = wrongCnt;
+
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+      const existingAnswer = state.answers[qObj.id];
+
+      qObj.choices.forEach((choice) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = Boolean(existingAnswer);
+
+        let cardStyle =
+          'bg-white hover:bg-amber-50 border-2 border-amber-200 hover:border-amber-400 text-slate-800';
+        let badgeStyle =
+          'bg-amber-100 text-amber-950 border border-amber-300';
+        let statusIcon = '';
+
+        if (existingAnswer) {
+          if (choice.isCorrect) {
+            cardStyle = 'bg-emerald-50 border-2 border-emerald-600 text-emerald-950 ring-2 ring-emerald-500/30';
+            badgeStyle = 'bg-emerald-600 text-white border border-emerald-700';
+            statusIcon = '<span class="ml-auto text-sm sm:text-base font-extrabold text-emerald-700">✓ Benar</span>';
+          } else if (existingAnswer.chosenLabel === choice.label && !choice.isCorrect) {
+            cardStyle = 'bg-rose-50 border-2 border-rose-600 text-rose-950 ring-2 ring-rose-500/30';
+            badgeStyle = 'bg-rose-600 text-white border border-rose-700';
+            statusIcon = '<span class="ml-auto text-sm sm:text-base font-extrabold text-rose-700">✕ Pilihanmu</span>';
+          } else {
+            cardStyle = 'bg-slate-50 border-2 border-slate-200 text-slate-500 opacity-75';
+            badgeStyle = 'bg-slate-200 text-slate-600';
+          }
+        }
+
+        btn.className = `w-full text-left p-3.5 sm:p-4 rounded-2xl transition flex items-center gap-3.5 ${cardStyle} ${existingAnswer ? 'cursor-default' : 'cursor-pointer'}`;
+        btn.innerHTML = `
+          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-display font-bold text-sm sm:text-base flex items-center justify-center shrink-0 ${badgeStyle}">
+            ${choice.label}
+          </span>
+          <span class="font-bold text-sm sm:text-base leading-snug">${choice.text}</span>
+          ${statusIcon}
+        `;
+
+        if (!existingAnswer) {
+          btn.onclick = () => selectChoice(qObj, choice);
+        }
+
+        optionsContainer.appendChild(btn);
+      });
+
+      const feedbackBox = document.getElementById('feedback-box');
+      if (existingAnswer) {
+        feedbackBox.classList.remove('hidden');
+        if (existingAnswer.isCorrect) {
+          feedbackBox.className = 'rounded-2xl p-4 sm:p-5 border-2 bg-emerald-50 border-emerald-500 text-emerald-950 animate-pop-in';
+          document.getElementById('feedback-emoji').textContent = '🍍';
+          document.getElementById('feedback-title').textContent = 'Great Job! Jawaban Benar! (+10 Koin Nanas)';
+        } else {
+          feedbackBox.className = 'rounded-2xl p-4 sm:p-5 border-2 bg-rose-50 border-rose-500 text-rose-950 animate-pop-in';
+          document.getElementById('feedback-emoji').textContent = '🛡️';
+          document.getElementById('feedback-title').textContent = `Belum Tepat — Jawaban Benar: ${qObj.answer}`;
+        }
+        document.getElementById('feedback-explanation').textContent = qObj.explain;
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      document.getElementById('btn-prev-q').disabled = idx === 0;
+      const nextBtn = document.getElementById('btn-next-q');
+      nextBtn.textContent = idx === total - 1 ? '🏆 Lihat Hasil Akhir' : 'Soal Berikutnya ➡️';
+
+      renderNavigatorButtons();
+    }
+
+    function selectChoice(qObj, choice) {
+      if (state.answers[qObj.id]) return;
+
+      const isCorrect = Boolean(choice.isCorrect);
+      state.answers[qObj.id] = {
+        chosenLabel: choice.label,
+        chosenText: choice.text,
+        isCorrect,
+      };
+
+      if (isCorrect) {
+        state.coins += 10;
+        updateCoinDisplay(true);
+        playTone('correct');
+      } else {
+        playTone('wrong');
+      }
+
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextOrFinishQuestion() {
+      if (state.currentIndex < state.activeQuestions.length - 1) {
+        state.currentIndex += 1;
+        renderCurrentQuestion();
+      } else {
+        showResultScreen();
+      }
+    }
+
+    function finishQuizEarly() {
+      showResultScreen();
+    }
+
+    function showResultScreen() {
+      const total = state.activeQuestions.length;
+      const allAns = Object.values(state.answers);
+      const correctCount = allAns.filter((a) => a.isCorrect).length;
+      const wrongOrUnanswered = total - correctCount;
+      const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      if (correctCount > state.bestScore) {
+        state.bestScore = correctCount;
+        document.getElementById('best-score-badge').textContent = `Rekor Terbaik: ${state.bestScore} / 60`;
+      }
+
+      let rankIcon = '🌱';
+      let rankTitle = 'Prajurit Nanas Pemula';
+      let rankMessage = 'Bagus! Terus berlatih kosakata toys, numbers, bedroom, is/are, dan terjemahan bersama Raja Nanas Emas.';
+
+      if (pct >= 85) {
+        rankIcon = '👑';
+        rankTitle = 'Penjaga Agung Kerajaan Nanas';
+        rankMessage = 'Luar biasa! Pemahaman Bahasa Inggris Kelas 2 kamu sangat hebat dan siap menjadi juara ASAS!';
+      } else if (pct >= 65) {
+        rankIcon = '⚔️';
+        rankTitle = 'Ksatria Mahkota Nanas';
+        rankMessage = 'Hebat sekali! Kamu sudah menguasai sebagian besar kisi-kisi ASAS Bahasa Inggris.';
+      } else if (pct >= 40) {
+        rankIcon = '🍍';
+        rankTitle = 'Pengawal Kebun Nanas';
+        rankMessage = 'Usaha yang baik! Periksa bagian yang masih salah di bawah ini agar makin siap ujian.';
+      }
+
+      document.getElementById('rank-icon').textContent = rankIcon;
+      document.getElementById('rank-title').textContent = rankTitle;
+      document.getElementById('rank-message').textContent = rankMessage;
+
+      document.getElementById('final-score-text').textContent = `${correctCount}/${total}`;
+      document.getElementById('final-percent-text').textContent = `${pct}%`;
+      document.getElementById('final-coins-text').textContent = `${state.coins} 🍍`;
+      document.getElementById('final-wrong-text').textContent = `${wrongOrUnanswered}`;
+
+      state.reviewFilter = 'all';
+      updateReviewFilterButtons();
+      renderReviewList();
+
+      switchView('view-result');
+      playTone('correct');
+    }
+
+    function setReviewFilter(filter) {
+      state.reviewFilter = filter;
+      updateReviewFilterButtons();
+      renderReviewList();
+    }
+
+    function updateReviewFilterButtons() {
+      const f = state.reviewFilter;
+      document.getElementById('filter-rev-all').className =
+        f === 'all'
+          ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-purple-800 text-white cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-purple-100 text-purple-900 hover:bg-purple-200 cursor-pointer';
+
+      document.getElementById('filter-rev-wrong').className =
+        f === 'wrong'
+          ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-700 text-white cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-100 text-rose-900 hover:bg-rose-200 cursor-pointer';
+
+      document.getElementById('filter-rev-correct').className =
+        f === 'correct'
+          ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-700 text-white cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-900 hover:bg-emerald-200 cursor-pointer';
+    }
+
+    function renderReviewList() {
+      const listEl = document.getElementById('review-list');
+      listEl.innerHTML = '';
+
+      const filteredItems = state.activeQuestions
+        .map((q, idx) => ({ q, idx, ans: state.answers[q.id] }))
+        .filter(({ ans }) => {
+          if (state.reviewFilter === 'correct') return ans && ans.isCorrect;
+          if (state.reviewFilter === 'wrong') return !ans || !ans.isCorrect;
+          return true;
+        });
+
+      if (filteredItems.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-8 text-slate-600 font-semibold text-sm">
+            Tidak ada soal pada kategori filter ini.
+          </div>
+        `;
+        return;
+      }
+
+      filteredItems.forEach(({ q, idx, ans }) => {
+        const isCorrect = ans && ans.isCorrect;
+        const borderCls = isCorrect ? 'border-emerald-300 bg-emerald-50/50' : 'border-rose-300 bg-rose-50/50';
+        const statusBadge = isCorrect
+          ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold">✅ Benar</span>'
+          : '<span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-xs font-extrabold">❌ Belum Tepat</span>';
+
+        const userChoiceDisplay = ans
+          ? `${ans.chosenLabel}. ${ans.chosenText}`
+          : 'Belum dijawab';
+
+        const item = document.createElement('div');
+        item.className = `rounded-2xl border-2 p-4 space-y-1.5 ${borderCls}`;
+        item.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-purple-800">Soal #${idx + 1} (Kisi #${q.id}) • ${q.subtopic}</span>
+            ${statusBadge}
+          </div>
+          <p class="font-bold text-sm sm:text-base text-slate-900">${q.q}</p>
+          <div class="text-xs sm:text-sm">
+            <span class="font-bold text-slate-700">Jawabanmu:</span>
+            <span class="font-semibold ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}">${userChoiceDisplay}</span>
+          </div>
+          <div class="text-xs sm:text-sm">
+            <span class="font-bold text-slate-700">Kunci Jawaban Benar:</span>
+            <span class="font-extrabold text-emerald-800">${q.answer}</span>
+          </div>
+          <p class="text-xs text-slate-600 pt-1">💡 <strong>Pembahasan:</strong> ${q.explain}</p>
+        `;
+        listEl.appendChild(item);
+      });
+    }
+
+    function openAnswerKeyModal() {
+      document.getElementById('modal-key').classList.remove('hidden');
+      renderAnswerKeyList();
+    }
+
+    function closeAnswerKeyModal() {
+      document.getElementById('modal-key').classList.add('hidden');
+    }
+
+    function renderAnswerKeyList() {
+      const filterVal = document.getElementById('key-topic-filter').value;
+      let items = QUESTION_BANK.slice();
+      if (filterVal !== 'ALL') {
+        items = items.filter((q) => q.topicId === filterVal);
+      }
+
+      document.getElementById('key-modal-count').textContent = `Menampilkan ${items.length} soal kisi-kisi`;
+      const container = document.getElementById('key-list-container');
+      container.innerHTML = '';
+
+      items.forEach((q) => {
+        const div = document.createElement('div');
+        div.className = 'rounded-2xl border-2 border-amber-200 bg-white p-3.5 sm:p-4 space-y-1';
+        div.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-extrabold text-purple-900 bg-purple-100 px-2.5 py-0.5 rounded-lg">No. ${q.id}</span>
+            <span class="font-bold text-emerald-800">${q.subtopic}</span>
+          </div>
+          <p class="font-bold text-sm text-slate-900 pt-1">${q.q}</p>
+          <p class="text-xs sm:text-sm font-extrabold text-emerald-700">✔ Jawaban: ${q.answer}</p>
+          <p class="text-xs text-slate-600">${q.explain}</p>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderKisiGrid();
+      handleTopicSelect('ALL');
+    });
+  </script>
+</body>
+</html>
